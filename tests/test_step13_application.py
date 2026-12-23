@@ -94,6 +94,21 @@ def test_missing_models_are_explicitly_unavailable() -> None:
     assert OcrService(".missing-easyocr-weights").model_version is None
 
 
+def test_missing_model_metadata_is_graceful(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from src.dashboard import app_services
+
+    monkeypatch.setattr(app_services, "METADATA", tmp_path / "missing.json")
+    monkeypatch.setattr(app_services, "MODEL", tmp_path / "missing.joblib")
+    app_services.prediction_service.cache_clear()
+    assert app_services.read_metadata() == {}
+    status = app_services.service_status()
+    assert status["tabular model"]["available"] is False
+    assert status["schema"]["available"] is False
+    with pytest.raises(FileNotFoundError, match="unavailable"):
+        app_services.prediction_service()
+    app_services.prediction_service.cache_clear()
+
+
 def test_report_masks_registration_and_private_image_paths(tmp_path: Path) -> None:
     from src.dashboard.pages import _safe_export, report_markdown
 

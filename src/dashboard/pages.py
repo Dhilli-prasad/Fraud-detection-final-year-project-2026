@@ -71,7 +71,10 @@ def overview() -> None:
 def new_claim() -> None:
     _header("New claim submission", "Save a draft first, then confirm all required structured fields before assessment.")
     metadata = services.read_metadata()
-    schema = metadata["feature_schema"]
+    schema = metadata.get("feature_schema")
+    if not schema or not services.MODEL.is_file():
+        st.warning("Claim submission is unavailable because the frozen model artifact or metadata is missing. No inputs or predictions were created.")
+        return
     numeric = set(schema["numeric_features"])
     categorical = set(schema["categorical_features"])
     categories = services.category_values()
@@ -121,12 +124,16 @@ def risk_assessment() -> None:
     if claim is None:
         return
     metadata = services.read_metadata()
-    schema = metadata["feature_schema"]
+    schema = metadata.get("feature_schema")
+    if not schema or not services.MODEL.is_file():
+        st.warning("Tabular assessment is unavailable because the frozen model artifact or metadata is missing. No prediction was produced.")
+        return
     collected = __import__("src.chatbot.claim_information_collector", fromlist=["ClaimInformationCollector"]).ClaimInformationCollector(feature_schema=schema, allowed_values=services.category_values()).collect(claim["features"])
     st.write(f"Required inputs: **{len(schema['input_features']) - len(collected['missing_fields'])}/{len(schema['input_features'])}** complete")
     if collected["missing_fields"]:
         st.warning("Missing required fields: " + ", ".join(collected["missing_fields"]))
-    st.caption(f"Frozen review threshold: {metadata['selected_threshold']:.16f} · Model: {metadata.get('model_version')} · sigmoid calibrated · research only")
+    threshold = metadata.get("selected_threshold")
+    st.caption(f"Frozen review threshold: {threshold:.16f} · Model: {metadata.get('model_version')} · sigmoid calibrated · research only" if isinstance(threshold, (float, int)) else "Frozen threshold metadata unavailable; assessment is disabled.")
     if st.button("Confirm inputs and assess", type="primary", disabled=bool(collected["missing_fields"])):
         try:
             prediction = services.prediction_service().predict(collected["values"])
@@ -273,6 +280,9 @@ def explainability() -> None:
 
 def assistant() -> None:
     _header("AI insurance assistant", "Existing deterministic chatbot services; English/Telugu routing, source-grounded insurance answers only when evaluated sources exist.")
+    if not services.read_metadata().get("feature_schema"):
+        st.info("Assistant is unavailable because frozen model metadata and its input schema are missing.")
+        return
     language = st.selectbox("Preferred response language", ["Automatic", "English", "Telugu"], key="chat_language")
     claim_options = ["No claim selected"] + _claim_options()
     claim_choice = st.selectbox("Optional local claim context", claim_options)
@@ -372,6 +382,9 @@ def report_markdown(claim: dict[str, Any]) -> str:
 def research_performance() -> None:
     _header("Model performance and research methodology", "Saved development-evaluation results only; no final-test data are accessed by this page.")
     metadata = services.read_metadata()
+    if not metadata:
+        st.info("Saved model metadata and development metrics are unavailable.")
+        return
     metrics = metadata.get("development_evaluation_metrics", {})
     threshold_metrics = metrics.get("threshold_metrics", {})
     keys = [("Precision", threshold_metrics.get("precision")), ("Recall", threshold_metrics.get("recall")), ("Flagged workload", (threshold_metrics.get("claims_flagged_percent") or 0) / 100), ("ROC AUC", metrics.get("roc_auc")), ("Average precision", metrics.get("average_precision"))]

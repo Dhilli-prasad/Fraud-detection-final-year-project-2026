@@ -173,6 +173,52 @@ index, and a passing manually labeled retrieval evaluation. Gemini calls stay
 off until the project owner separately approves paid API requests and enables
 `GEMINI_API_ENABLED=true` locally.
 
+## Streamlit Community Cloud deployment
+
+The root `runtime.txt` selects Python 3.12. Streamlit Cloud installs the
+root `requirements.txt` and runs `app.py`; local Windows paths are resolved
+from the source file with `pathlib`, so the application does not depend on a
+drive letter or current working directory.
+
+The minimum authorized files for tabular research assessment are
+`artifacts/selected_model/provisional_calibrated_model.joblib` and its
+matching `provisional_calibrated_model.json`. They are currently excluded by
+`.gitignore`, so a clean Cloud checkout reports the model unavailable until
+the owner authorizes a deployment channel for these frozen files. Keep the
+joblib and metadata from the same frozen release; do not retrain or regenerate
+either. The metadata alone supports the schema/status display, not prediction.
+
+The validated local SHAP service additionally requires
+`artifacts/explainability/explanation_manifest.json` and the authorized
+development-only training background at
+`datasets/processed/insurance_claims/splits/development/train.csv`. This CSV
+is not a suitable public deployment artifact. Do not add it to a public
+repository. SHAP is therefore reported unavailable on Cloud unless an
+approved, privacy-reviewed deployment alternative is supplied; it is not
+required for tabular prediction. Damage detection, plate localization, and
+RAG each remain unavailable when their authorized assets are absent.
+
+To configure Gemini in Streamlit Cloud, use **App settings → Secrets** and
+add only values approved for live use:
+
+```toml
+GEMINI_API_KEY = "your-key"
+GEMINI_API_ENABLED = "false"
+GEMINI_PAID_CALLS_APPROVED = "false"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+```
+
+Secrets are read at runtime and are never displayed. Both call gates default
+to false and must independently be true before a request can be sent. Do not
+put secrets in source control, screenshots, logs, or claim context. Account
+and region support still require a separately authorized successful request.
+No API call is needed for deployment verification.
+
+Cloud storage is ephemeral and the prototype has no authentication or
+encryption. Do not submit real claimant information or private images to a
+public Cloud deployment. Missing artifacts and optional services show an
+unavailable status and do not produce substitute predictions.
+
 Run the complete suite with the known workspace-safe temporary directory:
 
 ```powershell

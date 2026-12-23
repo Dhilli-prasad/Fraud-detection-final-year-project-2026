@@ -58,7 +58,12 @@ class _LazyService:
 
 
 def read_metadata() -> dict[str, Any]:
-    return json.loads(METADATA.read_text(encoding="utf-8"))
+    """Return frozen metadata when deployed; missing files mean unavailable."""
+    try:
+        value = json.loads(METADATA.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return value if isinstance(value, dict) else {}
 
 
 @lru_cache(maxsize=1)
@@ -72,7 +77,12 @@ def claim_store() -> ClaimStore:
 
 @lru_cache(maxsize=1)
 def prediction_service() -> ClaimPredictionService:
-    return ClaimPredictionService(MODEL, read_metadata())
+    if not MODEL.is_file():
+        raise FileNotFoundError("Frozen tabular model artifact is unavailable")
+    metadata = read_metadata()
+    if not metadata.get("feature_schema"):
+        raise FileNotFoundError("Frozen model metadata or feature schema is unavailable")
+    return ClaimPredictionService(MODEL, metadata)
 
 
 @lru_cache(maxsize=1)
@@ -129,6 +139,9 @@ def visual_service() -> VisualClaimAssessmentService:
 @lru_cache(maxsize=1)
 def chatbot_service() -> ChatbotService:
     metadata = read_metadata()
+    if not metadata.get("feature_schema"):
+        # Chatbot itself is optional; claim collection is not safe without the frozen schema.
+        raise RuntimeError("Chatbot claim schema is unavailable with model metadata")
     conversation_path = Path(os.getenv("INSUREAI_CONVERSATION_DB", str(ROOT / "artifacts/chatbot/conversations.sqlite3")))
     if not conversation_path.is_absolute():
         conversation_path = ROOT / conversation_path
@@ -184,8 +197,8 @@ def service_status() -> dict[str, dict[str, Any]]:
     embedding_weights = ROOT / "artifacts/rag/model_cache/models--intfloat--multilingual-e5-small/snapshots"
     source_files = [path for path in (ROOT / "knowledge_base/raw").glob("*") if path.is_file() and not path.name.startswith(".")] if (ROOT / "knowledge_base/raw").exists() else []
     return {
-        "tabular model": {"available": MODEL.is_file(), "detail": "Frozen XGBoost + sigmoid calibration; research-only." if MODEL.is_file() else "Saved model artifact is missing."},
-        "SHAP explainer": {"available": MANIFEST.is_file() and (ROOT / "datasets/processed/insurance_claims/splits/development/train.csv").is_file(), "detail": "Lazy calibrated PermutationExplainer built from Step 9's recorded 1994 training background; not a serialized object."},
+        "tabular model": {"available": MODEL.is_file() and bool(metadata.get("feature_schema")), "detail": "Frozen XGBoost + sigmoid calibration; research-only." if MODEL.is_file() and metadata.get("feature_schema") else "Frozen model, JSON metadata, or feature schema is missing."},
+        "SHAP explainer": {"available": bool(MANIFEST.is_file() and (ROOT / "datasets/processed/insurance_claims/splits/development/train.csv").is_file()), "detail": "Requires the Step 9 manifest and authorized development training background; not a serialized object. SHAP is unavailable when either input is omitted."},
         "damage detector": {"available": False, "detail": "Step 10 damage-specific checkpoint and metadata are unavailable."},
         "plate detector": {"available": False, "detail": "No authorized plate-specific checkpoint is configured."},
         "EasyOCR": {"available": bool(importlib.util.find_spec("easyocr")) and (ROOT / "artifacts/ocr/easyocr/english_g2.pth").is_file(), "detail": "Local English recognition weights are used only for manually cropped plates; automatic plate localization remains unavailable."},
@@ -194,7 +207,7 @@ def service_status() -> dict[str, dict[str, Any]]:
         "FAISS index": {"available": rag_index.is_file() and (ROOT / "artifacts/rag/manifest.json").is_file(), "detail": "A persisted local vector index and integrity manifest are required."},
         "knowledge base": {"available": bool(source_files), "detail": f"{len(source_files)} local raw source file(s); permission review and retrieval evaluation gate apply."},
         "SQLite storage": {"available": True, "detail": f"Local claim database path: {CLAIM_DB.relative_to(ROOT)} (created on first claim-store use)."},
-        "schema": {"available": bool(metadata.get("feature_schema", {}).get("input_features")), "detail": f"{len(metadata.get('feature_schema', {}).get('input_features', []))} frozen input fields; metadata has no numerical ranges or category allowlists."},
+        "schema": {"available": bool(metadata.get("feature_schema", {}).get("input_features")), "detail": f"{len(metadata.get('feature_schema', {}).get('input_features', []))} frozen input fields; metadata has no numerical ranges or category allowlists." if metadata.get("feature_schema") else "Frozen model metadata is missing; claim inputs and predictions are unavailable."},
     }
 
 

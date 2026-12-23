@@ -19,6 +19,20 @@ _SAFE_API_ERROR_CODES = frozenset(
 )
 
 
+def _setting(name: str, default: str = "") -> str:
+    """Read deployment secrets when present, without requiring Streamlit locally."""
+    value = os.getenv(name)
+    if value is not None:
+        return value
+    try:
+        import streamlit as st
+
+        value = st.secrets.get(name, default)
+    except Exception:  # Missing secrets file or non-Streamlit runtime.
+        value = default
+    return str(value)
+
+
 @dataclass(frozen=True)
 class GeminiResult:
     status: str
@@ -31,18 +45,18 @@ class GeminiClient:
     def __init__(self, *, model: str | None = None, timeout_seconds: float = 30, max_retries: int = 2, max_output_tokens: int = 700, temperature: float = 0.2, top_p: float = 0.9, api_key: str | None = None, enabled: bool | None = None, client_factory: Callable[..., Any] | None = None, sleep: Callable[[float], None] = time.sleep) -> None:
         if timeout_seconds <= 0 or not 0 <= max_retries <= 5 or max_output_tokens < 1 or not 0 <= temperature <= 2 or not 0 < top_p <= 1:
             raise ValueError("Invalid Gemini client settings")
-        if api_key is None and not os.getenv("GEMINI_API_KEY"):
+        if api_key is None and not _setting("GEMINI_API_KEY"):
             try:
                 from dotenv import load_dotenv
 
                 load_dotenv(override=False)
             except ImportError:
                 pass
-        self.model, self.timeout_seconds, self.max_retries = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), timeout_seconds, max_retries
+        self.model, self.timeout_seconds, self.max_retries = model or _setting("GEMINI_MODEL", "gemini-3.5-flash-lite"), timeout_seconds, max_retries
         self.max_output_tokens, self.temperature, self.top_p = max_output_tokens, temperature, top_p
-        self.api_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY")
-        api_enabled = os.getenv("GEMINI_API_ENABLED", "false").casefold() in {"1", "true", "yes"}
-        paid_approved = os.getenv("GEMINI_PAID_CALLS_APPROVED", "false").casefold() in {"1", "true", "yes"}
+        self.api_key = api_key if api_key is not None else _setting("GEMINI_API_KEY")
+        api_enabled = _setting("GEMINI_API_ENABLED", "false").casefold() in {"1", "true", "yes"}
+        paid_approved = _setting("GEMINI_PAID_CALLS_APPROVED", "false").casefold() in {"1", "true", "yes"}
         self.enabled = enabled if enabled is not None else (api_enabled and paid_approved)
         self.client_factory, self.sleep = client_factory, sleep
         self._client: Any | None = None
