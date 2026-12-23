@@ -1,0 +1,14 @@
+{
+  "evaluation_type": "small manually reviewed local retrieval smoke evaluation",
+  "query_count": 10,
+  "languages": ["English", "Telugu", "mixed Telugu-English"],
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "mrr": 1.0,
+  "citation_correctness": 1.0,
+  "citation_correctness_definition": "Every returned reference source_id matched the retrieved chunk source_id and a registered project-authored source.",
+  "out_of_scope_policy_questions": "blocked by methodology-only scope gate; no authoritative insurance policy or regulation corpus is indexed",
+  "passed": true,
+  "limitations": ["Ten project-authored questions are not a broad or independent retrieval evaluation.", "All sources are original project methodology documents, not insurance policy or regulatory authorities.", "No answer-quality or Gemini generation evaluation was performed."]
+}

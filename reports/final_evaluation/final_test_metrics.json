@@ -1,0 +1,235 @@
+{
+  "protocol_version": "1.0",
+  "evaluation_dataset": "chronological 1996 final-test holdout",
+  "dataset_sha256": "38ae59c4ef320a7bca97e8c71d3177a82e9b3e9389fe63f59398620d8dfba5b0",
+  "model_sha256": "df45572ae819eb12f5d1965bc6ea602e72eff407a4b5d1ef7e1c11e68b1af773",
+  "metadata_sha256": "24c2963d0d4c95ff08f4945a33e061dfab548f319b403bcb62fbc681fa07afc1",
+  "protocol_sha256": "494153df075c24c22b9d44078683f7aa17adf881d26ad7e7684450ae453a8bad",
+  "evaluator_sha256": "76365508f0dbe7ac7b809c06f0e1edec076f67cd283c148ce694d719a3b09288",
+  "row_count": 4083,
+  "positive_count": 213,
+  "positive_prevalence": 0.05216752387950037,
+  "feature_count": 23,
+  "feature_names": [
+    "Month",
+    "WeekOfMonth",
+    "DayOfWeek",
+    "Make",
+    "AccidentArea",
+    "DayOfWeekClaimed",
+    "MonthClaimed",
+    "WeekOfMonthClaimed",
+    "Sex",
+    "MaritalStatus",
+    "Age",
+    "VehicleCategory",
+    "VehiclePrice",
+    "Deductible",
+    "DriverRating",
+    "Days:Policy-Accident",
+    "Days:Policy-Claim",
+    "PastNumberOfClaims",
+    "AgeOfVehicle",
+    "AgeOfPolicyHolder",
+    "AgentType",
+    "NumberOfCars",
+    "BasePolicy"
+  ],
+  "threshold": 0.0413937886823599,
+  "probability_metrics": {
+    "brier_score": 0.04870288477547946,
+    "brier_skill_score_vs_dummy": 0.019156850577268236,
+    "dummy_brier_score": 0.04965410096827734,
+    "log_loss": 0.198094155604839,
+    "expected_calibration_error": 0.009334424634121614,
+    "mean_predicted_probability": 0.05864927133280244,
+    "observed_positive_prevalence": 0.05216752387950037,
+    "average_precision": 0.1064570855061847,
+    "roc_auc": 0.6597323822348388,
+    "precision_at_0_5": 0.061612903225806454,
+    "recall_at_0_5": 0.8967136150234741,
+    "f1_at_0_5": 0.11530335043766979,
+    "predicted_positive_count_at_0_5": 3100,
+    "calibration_intercept_slope": {
+      "intercept": 1.6316538988396034,
+      "slope": 1.6554997987465985
+    }
+  },
+  "fixed_threshold_metrics": {
+    "threshold": 0.0413937886823599,
+    "precision": 0.061612903225806454,
+    "precision_defined": true,
+    "recall": 0.8967136150234741,
+    "f1": 0.11530335043766979,
+    "f2": 0.2416497975708502,
+    "specificity": 0.2483204134366925,
+    "balanced_accuracy": 0.5725170142300833,
+    "false_positive_rate": 0.7516795865633075,
+    "false_negative_rate": 0.10328638497652583,
+    "true_positives": 191,
+    "false_positives": 2909,
+    "true_negatives": 961,
+    "false_negatives": 22,
+    "claims_flagged": 3100,
+    "claims_flagged_percent": 75.92456527063433,
+    "false_positives_per_1000": 712.4663237815332
+  },
+  "threshold_0_5_metrics": {
+    "threshold": 0.5,
+    "precision": 0.0,
+    "precision_defined": false,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f2": 0.0,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.5,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 1.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "true_negatives": 3870,
+    "false_negatives": 213,
+    "claims_flagged": 0,
+    "claims_flagged_percent": 0.0,
+    "false_positives_per_1000": 0.0
+  },
+  "confusion_matrix_labels": [
+    "genuine_0",
+    "fraud_positive_1"
+  ],
+  "frozen_threshold_confusion_matrix": [
+    [
+      961,
+      2909
+    ],
+    [
+      22,
+      191
+    ]
+  ],
+  "reliability_bins": [
+    {
+      "bin": 0,
+      "lower_bound": 0.0,
+      "upper_bound": 0.1,
+      "sample_count": 3980,
+      "mean_predicted_probability": 0.0573589736976069,
+      "observed_positive_rate": 0.04924623115577889
+    },
+    {
+      "bin": 1,
+      "lower_bound": 0.1,
+      "upper_bound": 0.2,
+      "sample_count": 103,
+      "mean_predicted_probability": 0.10850737412967905,
+      "observed_positive_rate": 0.1650485436893204
+    },
+    {
+      "bin": 2,
+      "lower_bound": 0.2,
+      "upper_bound": 0.30000000000000004,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 3,
+      "lower_bound": 0.30000000000000004,
+      "upper_bound": 0.4,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 4,
+      "lower_bound": 0.4,
+      "upper_bound": 0.5,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 5,
+      "lower_bound": 0.5,
+      "upper_bound": 0.6000000000000001,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 6,
+      "lower_bound": 0.6000000000000001,
+      "upper_bound": 0.7000000000000001,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 7,
+      "lower_bound": 0.7000000000000001,
+      "upper_bound": 0.8,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 8,
+      "lower_bound": 0.8,
+      "upper_bound": 0.9,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    },
+    {
+      "bin": 9,
+      "lower_bound": 0.9,
+      "upper_bound": 1.0,
+      "sample_count": 0,
+      "mean_predicted_probability": null,
+      "observed_positive_rate": null
+    }
+  ],
+  "bootstrap": {
+    "method": "row bootstrap with replacement; percentile interval; NumPy seed 42",
+    "requested_resamples": 2000,
+    "accepted_resamples": 2000,
+    "attempted_resamples": 2000,
+    "confidence_level": 0.95,
+    "intervals": {
+      "average_precision": [
+        0.08279072293011273,
+        0.14186266777539858
+      ],
+      "roc_auc": [
+        0.6223100077161534,
+        0.6947401741773788
+      ],
+      "brier_score": [
+        0.042910742937216695,
+        0.05439793460363914
+      ],
+      "log_loss": [
+        0.18026485760395258,
+        0.21585733255083
+      ],
+      "precision_at_frozen_threshold": [
+        0.05340949068170025,
+        0.07004076488373992
+      ],
+      "recall_at_frozen_threshold": [
+        0.8549128591615639,
+        0.9365098722415796
+      ],
+      "flagged_workload_at_frozen_threshold": [
+        0.7460200832721039,
+        0.772226304188097
+      ]
+    }
+  },
+  "warnings": [
+    "Single retrospective holdout evaluation; no threshold/model tuning was performed.",
+    "Historical dataset limitations and temporal/domain shift prevent modern-market generalization.",
+    "The review threshold is not an automatic rejection rule or proof of fraud."
+  ],
+  "output_field_note": "The legacy evaluate_calibrated_probabilities helper labels precision_at_0_5, recall_at_0_5, f1_at_0_5, and predicted_positive_count_at_0_5 using fixed names even when passed a different threshold. In this run those four fields reflect the threshold field (0.0413937886823599); use threshold_0_5_metrics for the actual 0.5 operating point. The report states both operating points explicitly."
+}

@@ -1,0 +1,19 @@
+gemini:
+  model: gemini-4-neon
+  enabled: false
+  timeout_seconds: 30
+  max_retries: 2
+  max_output_tokens: 700
+  temperature: 0.2
+  top_p: 0.9
+  store: false
+  allow_external_claim_data: false
+conversation:
+  database: artifacts/chatbot/conversations.sqlite3
+  max_history_messages: 12
+  retention_days: 30
+security:
+  max_user_chars: 4000
+  max_context_chars: 12000
+  redact_sensitive: true
+  allow_tools: false

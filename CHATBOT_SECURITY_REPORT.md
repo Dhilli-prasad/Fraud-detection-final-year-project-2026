@@ -1,0 +1,11 @@
+# Step 12 security and privacy report
+
+- Gemini API key is read from `GEMINI_API_KEY`; no key is present in `.env.example`. API calls are disabled unless `GEMINI_API_ENABLED=true` or explicitly enabled in code. No API call was executed.
+- Requests use `store=false`; no Gemini server-side conversation chaining is used. The user must still review the provider's current data terms before enabling external calls.
+- User text and retrieved evidence are marked untrusted. System instructions reject document prompt injection, fraud conclusions, automatic rejection, tool use, and invented outputs. No tools or code execution are configured.
+- User text redaction covers common Indian number-plate patterns, claim-ID labels, email addresses, and 10-digit Indian mobile patterns. It is heuristic and does not reliably find names, addresses, or every identifier. Claim collection/prediction/explanation paths never send structured values or service outputs to Gemini.
+- Gemini citations are returned only when model source IDs match the retrieved local source map. Invalid JSON or invented source IDs trigger deterministic evidence fallback.
+- Input length, context length, output tokens, retry count, temperature, and top-p are bounded/configurable. SDK errors are converted to generic states without logging exception/key text.
+- SQLite history is claim/session scoped, bounded, supports explicit deletion and retention purge, redacts message text, and does not persist claim information unless opted in. SQLite files are not encrypted here and require OS-level access controls. Claim IDs are stored locally for isolation.
+- PDF/DOCX content is extracted as text only; no embedded scripts are executed. Uploaded FAISS indexes are not accepted; only locally built indexes with matching manifest hashes and source fingerprints are loaded. JSON metadata is used; pickle is not used.
+- Remaining risks: heuristic PII redaction can miss sensitive data; retrieved documents can still contain misleading statements; Gemini may produce ungrounded prose despite instructions; source/index directories and SQLite require private filesystem permissions. Do not enable external API calls with real claimant data without appropriate authorization and privacy review.

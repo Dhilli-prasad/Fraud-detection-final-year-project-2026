@@ -1,0 +1,11 @@
+{
+  "motor_insurance_fundamentals": {"source_ids": ["irdai-motor-policyholder-handbook-2012", "irdai-e-vahan-policyholder-handbook-2016"], "status": "source_content_not_ingested"},
+  "claim_procedures": {"source_ids": ["irdai-motor-policyholder-handbook-2012", "irdai-e-vahan-policyholder-handbook-2016"], "status": "source_content_not_ingested"},
+  "required_claim_documentation": {"source_ids": ["irdai-motor-policyholder-handbook-2012"], "status": "source_content_not_ingested"},
+  "vehicle_damage_assessment": {"source_ids": [], "status": "verified_policy_source_missing"},
+  "registration_verification": {"source_ids": [], "status": "verified_authoritative_source_missing"},
+  "fraud_risk_assessment_limitations": {"source_ids": [], "status": "source_documents_pending_review"},
+  "insureai_methodology": {"source_ids": [], "status": "project_reports_available_but_not_ingested"},
+  "shap_explanation_methodology": {"source_ids": [], "status": "project_reports_available_but_not_ingested"},
+  "frequently_asked_questions": {"source_ids": [], "status": "answers_require_verified_source_content"}
+}

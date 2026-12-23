@@ -1,0 +1,9 @@
+{
+  "dataset_source": "CarDD",
+  "consent_status": "pending",
+  "permission_confirmed": false,
+  "research_use_only": true,
+  "redistribution_permitted": false,
+  "authorization_reference": null,
+  "notes": "Complete only after receiving written permission from the dataset authors. Do not store private contact details here."
+}

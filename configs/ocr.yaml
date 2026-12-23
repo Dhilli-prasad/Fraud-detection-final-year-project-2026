@@ -1,0 +1,17 @@
+# Optional Step 11 runtime settings. Models must already exist locally.
+detector:
+  checkpoint: artifacts/number_plate/best.pt
+  metadata: artifacts/number_plate/model_metadata.json
+  confidence_threshold: 0.25
+  device: cpu
+  allow_download: false
+recognition:
+  model_directory: artifacts/easyocr
+  language: en
+  gpu: false
+  download_enabled: false
+  confidence_threshold: 0.55
+  preprocessing_method: original
+comparison:
+  minimum_confidence: 0.55
+  require_human_confirmation: true

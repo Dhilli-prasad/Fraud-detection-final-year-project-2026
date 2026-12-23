@@ -1,0 +1,24 @@
+documents:
+  raw_dir: knowledge_base/raw
+  processed_dir: knowledge_base/processed
+  registry: knowledge_base/metadata/registry.json
+  max_file_bytes: 20000000
+chunking:
+  target_tokens: 400
+  overlap_tokens: 60
+  max_model_tokens: 512
+embedding:
+  model_name: intfloat/multilingual-e5-small
+  local_files_only: true
+  device: cpu
+  normalize_embeddings: true
+  dimension: 384
+vector_store:
+  directory: artifacts/rag
+  index_type: IndexFlatIP
+  version: 1
+retrieval:
+  top_k: 5
+  min_similarity: null
+  relevance_threshold_validated: false
+  max_context_chars: 12000

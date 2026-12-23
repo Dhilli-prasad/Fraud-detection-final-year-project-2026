@@ -1,0 +1,28 @@
+random_seed: 42
+preprocessing_config: configs/preprocessing.yaml
+
+data:
+  validation_path: datasets/processed/insurance_claims/splits/development/validation.csv
+  target_column: FraudFound
+  year_column: Year
+
+candidate_artifact_dir: artifacts/baseline_models
+imbalance_artifact_dir: artifacts/imbalance_experiments
+
+calibration:
+  methods:
+    - sigmoid
+    - isotonic
+  calibration_fraction: 0.4
+  selection_fraction: 0.3
+  development_evaluation_fraction: 0.3
+
+evaluation:
+  fixed_threshold: 0.5
+  ece_bins: 10
+  ece_strategy: equal_width
+
+outputs:
+  artifact_dir: artifacts/calibrated_models
+  selected_artifact_dir: artifacts/selected_model
+  report_dir: reports/calibration

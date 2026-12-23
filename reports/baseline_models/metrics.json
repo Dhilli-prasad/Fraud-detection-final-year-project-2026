@@ -1,0 +1,229 @@
+{
+  "experiment_status": "experimental_baseline_not_calibrated_production",
+  "validation_only": true,
+  "final_test_accessed": false,
+  "primary_comparison_metric": "average_precision",
+  "threshold": 0.5,
+  "validation_positive_prevalence": 0.05794032723772859,
+  "training_split": {
+    "name": "train",
+    "years": [
+      1994
+    ],
+    "rows": 6142,
+    "class_counts": {
+      "0": 5733,
+      "1": 409
+    }
+  },
+  "validation_split": {
+    "name": "validation",
+    "years": [
+      1995
+    ],
+    "rows": 5195,
+    "class_counts": {
+      "0": 4894,
+      "1": 301
+    }
+  },
+  "target_column": "FraudFound",
+  "positive_class": 1,
+  "dataset_fingerprint": {
+    "scope": "training_split_file",
+    "algorithm": "sha256",
+    "value": "261dc314e0c84c555083cd37ff1f517ac4b7ce8dd43c345d1cc0e23f0ba4d412"
+  },
+  "library_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  },
+  "transformed_feature_count": 119,
+  "models": {
+    "dummy_majority_prior": {
+      "display_name": "Dummy Majority Prior",
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.9420596727622714,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "precision_defined": false,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.05794032723772859,
+        "brier_score": 0.054658074442586524,
+        "predicted_positive_count": 0,
+        "positive_support": 301,
+        "confusion_matrix": [
+          [
+            4894,
+            0
+          ],
+          [
+            301,
+            0
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "genuine_0",
+          "fraud_positive_1"
+        ],
+        "notes": [
+          "No positive claims were predicted at threshold 0.5; precision is mathematically undefined and is recorded as 0 with precision_defined=false."
+        ]
+      },
+      "training_duration_seconds": 0.099969399991096
+    },
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.9414821944177093,
+        "balanced_accuracy": 0.4996935022476502,
+        "precision": 0.0,
+        "precision_defined": true,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5962721998731921,
+        "average_precision": 0.0715680623824232,
+        "brier_score": 0.058024908737095066,
+        "predicted_positive_count": 3,
+        "positive_support": 301,
+        "confusion_matrix": [
+          [
+            4891,
+            3
+          ],
+          [
+            301,
+            0
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "genuine_0",
+          "fraud_positive_1"
+        ],
+        "notes": []
+      },
+      "training_duration_seconds": 0.590665199997602
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.9420596727622714,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "precision_defined": false,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.6417781214233443,
+        "average_precision": 0.0803245582298255,
+        "brier_score": 0.05565084774081968,
+        "predicted_positive_count": 0,
+        "positive_support": 301,
+        "confusion_matrix": [
+          [
+            4894,
+            0
+          ],
+          [
+            301,
+            0
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "genuine_0",
+          "fraud_positive_1"
+        ],
+        "notes": [
+          "No positive claims were predicted at threshold 0.5; precision is mathematically undefined and is recorded as 0 with precision_defined=false."
+        ]
+      },
+      "training_duration_seconds": 1.0069067000003997
+    },
+    "xgboost": {
+      "display_name": "XGBoost",
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.9409047160731473,
+        "balanced_accuracy": 0.5040638954472695,
+        "precision": 0.25,
+        "precision_defined": true,
+        "recall": 0.009966777408637873,
+        "f1": 0.019169329073482427,
+        "roc_auc": 0.6003629096310216,
+        "average_precision": 0.08320394085634501,
+        "brier_score": 0.05781201473770993,
+        "predicted_positive_count": 12,
+        "positive_support": 301,
+        "confusion_matrix": [
+          [
+            4885,
+            9
+          ],
+          [
+            298,
+            3
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "genuine_0",
+          "fraud_positive_1"
+        ],
+        "notes": []
+      },
+      "training_duration_seconds": 0.6985545999923488
+    },
+    "lightgbm": {
+      "display_name": "LightGBM",
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.9387872954764196,
+        "balanced_accuracy": 0.5076169613072893,
+        "precision": 0.20689655172413793,
+        "precision_defined": true,
+        "recall": 0.019933554817275746,
+        "f1": 0.03636363636363636,
+        "roc_auc": 0.5913628050891525,
+        "average_precision": 0.0809645575466698,
+        "brier_score": 0.058822666026855756,
+        "predicted_positive_count": 29,
+        "positive_support": 301,
+        "confusion_matrix": [
+          [
+            4871,
+            23
+          ],
+          [
+            295,
+            6
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "genuine_0",
+          "fraud_positive_1"
+        ],
+        "notes": []
+      },
+      "training_duration_seconds": 0.2749903999938397
+    }
+  },
+  "plot_files": [
+    "reports\\baseline_models\\plots\\confusion_matrix_dummy_majority_prior.png",
+    "reports\\baseline_models\\plots\\confusion_matrix_logistic_regression.png",
+    "reports\\baseline_models\\plots\\confusion_matrix_random_forest.png",
+    "reports\\baseline_models\\plots\\confusion_matrix_xgboost.png",
+    "reports\\baseline_models\\plots\\confusion_matrix_lightgbm.png",
+    "reports\\baseline_models\\plots\\combined_roc_curves.png",
+    "reports\\baseline_models\\plots\\combined_precision_recall_curves.png",
+    "reports\\baseline_models\\plots\\model_comparison_average_precision.png",
+    "reports\\baseline_models\\plots\\validation_probability_distributions.png"
+  ]
+}

@@ -1,0 +1,93 @@
+project:
+  name: InsureAI
+  milestone: Step 10 - vehicle damage detection
+  status: research_only
+
+dataset:
+  source: CarDD
+  raw_root: datasets/raw/vehicle_damage/cardd
+  processed_root: datasets/processed/vehicle_damage
+  permission_manifest: datasets/metadata/vehicle_damage_access.json
+  group_manifest: datasets/metadata/vehicle_damage_image_groups.csv
+  class_names:
+    - dent
+    - scratch
+    - crack
+    - glass shatter
+    - tire flat
+    - lamp broken
+  preserve_official_splits: true
+  audit_test_split_during_development: false
+
+model:
+  architecture: yolo11n
+  pretrained_model: yolo11n.pt
+  weights_path: artifacts/computer_vision/damage_detection/best.pt
+  metadata_path: artifacts/computer_vision/damage_detection/model_metadata.json
+  confidence_threshold: 0.25
+  image_size: 640
+
+training:
+  epochs: 50
+  batch: 8
+  image_size: 640
+  workers: 4
+  patience: 10
+  seed: 42
+  deterministic: true
+  cache: false
+  device: auto
+
+smoke_test:
+  epochs: 1
+  batch: 2
+  fraction: 0.02
+  workers: 2
+  run_name: cardd_yolo11n_smoke
+
+augmentation:
+  horizontal_flip_probability: 0.5
+  degrees: 5.0
+  translate: 0.1
+  scale: 0.3
+  mosaic_probability: 0.5
+  close_mosaic_epochs: 10
+  hue: 0.015
+  saturation: 0.4
+  value: 0.25
+
+image_safety:
+  max_file_size_mb: 20
+  max_width: 12000
+  max_height: 12000
+  max_pixels: 50000000
+  allowed_formats:
+    - jpeg
+    - png
+    - webp
+  evidence_retention_days: null
+  store_source_images_by_default: false
+
+alignment:
+  method: ORB
+  minimum_matches: 20
+  minimum_inlier_ratio: 0.35
+  ransac_threshold_pixels: 5.0
+  minimum_detection_iou: 0.1
+  identity_verification: false
+
+paths:
+  training_runs: reports/computer_vision/training_runs
+  smoke_runs: reports/computer_vision/smoke_test_runs
+  evaluation_runs: reports/computer_vision/evaluation
+  full_run_name: cardd_yolo11n_baseline
+  best_weights: artifacts/computer_vision/damage_detection/best.pt
+  best_metadata: artifacts/computer_vision/damage_detection/model_metadata.json
+  smoke_weights: artifacts/computer_vision/damage_detection/smoke_test.pt
+  smoke_metadata: artifacts/computer_vision/damage_detection/smoke_test_metadata.json
+
+research_safeguards:
+  use_final_test_split_during_training: false
+  combine_visual_findings_with_fraud_probability: false
+  infer_severity_without_validated_labels: false
+  treat_predictions_as_proof_of_fraud: false

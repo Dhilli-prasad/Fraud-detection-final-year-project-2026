@@ -1,0 +1,29 @@
+random_seed: 42
+background_sensitivity_seed: 43
+background_sample_size: 100
+global_explanation_sample_size: 100
+sensitivity_explanation_sample_size: 25
+error_analysis_sample_per_group: 25
+bootstrap_replicates: 1000
+permutation_repeats: 2
+batch_size: 200
+probability_reconstruction_tolerance: 0.000001
+tree_margin_additivity_tolerance: 0.00001
+global_ranking_minimum_spearman: 0.50
+
+data:
+  training_path: datasets/processed/insurance_claims/splits/development/train.csv
+  validation_path: datasets/processed/insurance_claims/splits/development/validation.csv
+  target_column: FraudFound
+  year_column: Year
+
+artifacts:
+  selected_model: artifacts/selected_model/provisional_calibrated_model.joblib
+  selected_metadata: artifacts/selected_model/provisional_calibrated_model.json
+  base_model: artifacts/baseline_models/xgboost.joblib
+  calibrated_metadata: artifacts/calibrated_models/xgboost__sigmoid.json
+  subset_assignments: reports/calibration/subset_assignments.csv
+
+outputs:
+  artifact_dir: artifacts/explainability
+  report_dir: reports/explainability

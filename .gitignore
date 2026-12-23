@@ -1,0 +1,86 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python caches and generated test/tool output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest-tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+tmp/
+temp/
+
+# Model checkpoints and exported inference engines
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local datasets and generated outputs
+data/
+outputs/
+artifacts/
+reports/eda/*
+!reports/eda/.gitkeep
+reports/dataset_audit/*
+!reports/dataset_audit/.gitkeep
+reports/preprocessing/*
+!reports/preprocessing/.gitkeep
+!artifacts/
+artifacts/*
+!artifacts/computer_vision/
+artifacts/computer_vision/*
+!artifacts/computer_vision/damage_detection/
+artifacts/computer_vision/damage_detection/*
+!artifacts/computer_vision/damage_detection/.gitkeep
+!artifacts/rag/
+artifacts/rag/*
+!artifacts/rag/.gitkeep
+
+# Knowledge source files require local permission review; track metadata only.
+knowledge_base/raw/*
+!knowledge_base/raw/.gitkeep
+!knowledge_base/raw/insureai_*.md
+knowledge_base/processed/*
+!knowledge_base/processed/.gitkeep
+
+# Preserve dataset folder scaffolding, never track downloaded/derived data.
+datasets/raw/**
+!datasets/raw/**/
+!datasets/raw/**/.gitkeep
+datasets/processed/**
+!datasets/processed/**/
+!datasets/processed/**/.gitkeep
+datasets/annotations/**
+!datasets/annotations/**/
+!datasets/annotations/**/.gitkeep
+datasets/metadata/**
+!datasets/metadata/**/
+!datasets/metadata/**/.gitkeep
+!datasets/metadata/vehicle_damage_access.template.json
+!datasets/metadata/vehicle_damage_image_groups.template.csv
+
+# Private claim and vehicle evidence
+datasets/**/private/**
+private_vehicle_images/
+private_claim_images/

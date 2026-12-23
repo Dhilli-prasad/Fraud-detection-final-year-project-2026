@@ -1,0 +1,18 @@
+# Experimental starting point only. Requires authorized plate-box annotations.
+model: yolo11n.pt
+image_size: 640
+epochs: 50
+patience: 10
+seed: 42
+batch_size: auto
+workers: 2
+augmentation:
+  enabled: true
+  training_split_only: true
+dataset_access:
+  authorization_required: true
+  expected_splits: [train, val]
+  final_test_access: false
+output:
+  project: artifacts/number_plate/training
+  name: exp

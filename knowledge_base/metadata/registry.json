@@ -1,0 +1,38 @@
+[
+  {
+    "document_type": "md",
+    "fingerprint": "e2541f6609bc122798b172eda46f0bf6a8eb554dcae42f83feb9259f66308173",
+    "jurisdiction": "Project methodology only",
+    "publication_date": null,
+    "section_count": 1,
+    "source_id": "e2541f6609bc122798b172ed",
+    "source_path": "insureai_calibration_and_threshold.md",
+    "source_url": null,
+    "title": "Insureai Calibration And Threshold",
+    "usage_permission": "approved"
+  },
+  {
+    "document_type": "md",
+    "fingerprint": "3b9fd73387bb29216a135922a54fce218cb023183fe738b63bc71e1eceee14e3",
+    "jurisdiction": "Project methodology only",
+    "publication_date": null,
+    "section_count": 1,
+    "source_id": "3b9fd73387bb29216a135922",
+    "source_path": "insureai_explainability_and_visual_evidence.md",
+    "source_url": null,
+    "title": "Insureai Explainability And Visual Evidence",
+    "usage_permission": "approved"
+  },
+  {
+    "document_type": "md",
+    "fingerprint": "04464410316336682bd68247a78674aa872aeaabb3a06a4695f7d31390a301be",
+    "jurisdiction": "Project methodology only",
+    "publication_date": null,
+    "section_count": 1,
+    "source_id": "04464410316336682bd68247",
+    "source_path": "insureai_methodology.md",
+    "source_url": null,
+    "title": "Insureai Methodology",
+    "usage_permission": "approved"
+  }
+]

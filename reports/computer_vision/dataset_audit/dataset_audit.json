@@ -1,0 +1,81 @@
+{
+  "dataset_status": "dataset_unavailable",
+  "dataset_root_name": "vehicle_damage",
+  "audited_splits": [
+    "train",
+    "val"
+  ],
+  "test_split_audited": false,
+  "test_split_deferred": true,
+  "image_count": 0,
+  "class_names": [
+    "dent",
+    "scratch",
+    "crack",
+    "glass shatter",
+    "lamp broken",
+    "tire flat"
+  ],
+  "class_instance_counts": {
+    "dent": 0,
+    "scratch": 0,
+    "crack": 0,
+    "glass shatter": 0,
+    "lamp broken": 0,
+    "tire flat": 0
+  },
+  "class_instance_counts_by_split": {
+    "train": {
+      "dent": 0,
+      "scratch": 0,
+      "crack": 0,
+      "glass shatter": 0,
+      "lamp broken": 0,
+      "tire flat": 0
+    },
+    "val": {
+      "dent": 0,
+      "scratch": 0,
+      "crack": 0,
+      "glass shatter": 0,
+      "lamp broken": 0,
+      "tire flat": 0
+    }
+  },
+  "class_imbalance_ratio_max_to_min_nonzero": null,
+  "split_results": {
+    "train": {
+      "image_count": 0,
+      "annotation_files": 0,
+      "label_file_coverage": null,
+      "bounding_boxes_valid": 0,
+      "explicit_empty_label_files": 0,
+      "images_missing_label_files": 0,
+      "invalid_annotations": 0,
+      "unreadable_images": 0,
+      "resolution_min": null,
+      "resolution_max": null,
+      "valid_for_review": false
+    },
+    "val": {
+      "image_count": 0,
+      "annotation_files": 0,
+      "label_file_coverage": null,
+      "bounding_boxes_valid": 0,
+      "explicit_empty_label_files": 0,
+      "images_missing_label_files": 0,
+      "invalid_annotations": 0,
+      "unreadable_images": 0,
+      "resolution_min": null,
+      "resolution_max": null,
+      "valid_for_review": false
+    }
+  },
+  "cross_split_exact_duplicate_groups": 0,
+  "cross_split_near_duplicate_pairs": [],
+  "cross_split_group_leak_count": 0,
+  "group_metadata_note": "Group metadata is absent; vehicle/event-level split leakage is unverified.",
+  "empty_annotation_policy": "Empty label files are counted but are not interpreted as verified negatives.",
+  "class_counts_are_instance_counts": true,
+  "annotation_visualizations": []
+}

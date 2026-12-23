@@ -1,0 +1,13 @@
+baseline_config_path: configs/baseline_models.yaml
+baseline_artifact_dir: artifacts/baseline_models
+baseline_metrics_path: reports/baseline_models/metrics.json
+
+experiment:
+  sampling_ratio: 0.5
+  smotenc_k_neighbors: 5
+  threshold: 0.5
+  primary_comparison_metric: average_precision
+
+outputs:
+  artifact_dir: artifacts/imbalance_experiments
+  report_dir: reports/imbalance_experiments

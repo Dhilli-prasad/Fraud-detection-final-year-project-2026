@@ -1,0 +1,6 @@
+# Optional Step 11 manual-crop OCR profile; uses the existing CPU PyTorch 2.16.0.
+# Do not run `pip install torch` as part of this profile.
+torchvision==0.29.2
+easyocr==1.7.2
+# EasyOCR's other small runtime dependencies are resolved from PyPI.
+# Automatic plate localization still requires separately authorized plate weights.

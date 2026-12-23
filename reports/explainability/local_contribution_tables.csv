@@ -1,0 +1,116 @@
+case_type,source_validation_row_ordinal,feature,feature_value,contribution,direction
+true_positive,2928,VehiclePrice,"20,000 to 29,000",-0.003515894318792241,decreased
+true_positive,2928,BasePolicy,Collision,0.002943521287202556,increased
+true_positive,2928,Month,Jan,0.002659674253094914,increased
+true_positive,2928,Age,47.0,-0.0025157903133576198,decreased
+true_positive,2928,MaritalStatus,Single,-0.0024698937828696657,decreased
+true_positive,2928,AgeOfVehicle,more than 7,-0.002089428937504906,decreased
+true_positive,2928,AgeOfPolicyHolder,41 to 50,0.001693076381504571,increased
+true_positive,2928,MonthClaimed,Jan,0.0016719590588028972,increased
+true_positive,2928,DriverRating,1,0.001497138552085964,increased
+true_positive,2928,WeekOfMonth,1,0.001126801232309519,increased
+true_positive,2928,AccidentArea,Urban,-0.0008826836806282209,decreased
+true_positive,2928,DayOfWeek,Tuesday,-0.0007234142133188959,decreased
+true_positive,2928,DayOfWeekClaimed,Tuesday,0.0006066362798868626,increased
+true_positive,2928,WeekOfMonthClaimed,2,0.0005297424793443348,increased
+true_positive,2928,NumberOfCars,1 vehicle,-0.00046396751997156496,decreased
+true_positive,2928,VehicleCategory,Sedan,0.0003462286574927101,increased
+true_positive,2928,Deductible,400,-0.0003440650533634744,decreased
+true_positive,2928,PastNumberOfClaims,none,0.00022961948895772882,increased
+true_positive,2928,Sex,Male,0.00020587651004985025,increased
+true_positive,2928,AgentType,External,0.0001826695488766645,increased
+true_positive,2928,Make,Toyota,-9.605009962133926e-05,decreased
+true_positive,2928,Days:Policy-Accident,more than 30,0.0,no_change
+true_positive,2928,Days:Policy-Claim,more than 30,0.0,no_change
+false_positive,2596,BasePolicy,Collision,0.00502604135795741,increased
+false_positive,2596,Age,59.0,-0.003717861535831219,decreased
+false_positive,2596,Make,Ford,0.002869268944318111,increased
+false_positive,2596,AgeOfVehicle,more than 7,-0.0027205426081574804,decreased
+false_positive,2596,MonthClaimed,Jan,0.002317720956446216,increased
+false_positive,2596,AgeOfPolicyHolder,51 to 65,-0.002305675125050907,decreased
+false_positive,2596,WeekOfMonth,1,0.0015307826673364514,increased
+false_positive,2596,Month,Jan,0.0012775796521201851,increased
+false_positive,2596,VehiclePrice,"more than 69,000",-0.0010482462344224286,decreased
+false_positive,2596,DriverRating,3,-0.0009594993601583918,decreased
+false_positive,2596,WeekOfMonthClaimed,2,0.0009215137560748925,increased
+false_positive,2596,DayOfWeek,Friday,-0.0008866055385805816,decreased
+false_positive,2596,AccidentArea,Urban,-0.0006954178018788726,decreased
+false_positive,2596,PastNumberOfClaims,1,0.0004995777114047209,increased
+false_positive,2596,NumberOfCars,1 vehicle,-0.0004702285027416882,decreased
+false_positive,2596,Deductible,400,-0.00034204426541466215,decreased
+false_positive,2596,DayOfWeekClaimed,Monday,-0.00023561108327009236,decreased
+false_positive,2596,MaritalStatus,Married,0.00020542418293868075,increased
+false_positive,2596,AgentType,External,0.00017425979263197,increased
+false_positive,2596,Sex,Male,0.00017225632631935432,increased
+false_positive,2596,VehicleCategory,Sedan,9.78085146009066e-05,increased
+false_positive,2596,Days:Policy-Accident,more than 30,0.0,no_change
+false_positive,2596,Days:Policy-Claim,more than 30,0.0,no_change
+true_negative,2228,BasePolicy,Liability,-0.018776717314987992,decreased
+true_negative,2228,Age,58.0,-0.0036609610441883204,decreased
+true_negative,2228,Month,Mar,0.0035814784607928925,increased
+true_negative,2228,Make,Pontiac,-0.0030672413474100192,decreased
+true_negative,2228,DayOfWeekClaimed,Thursday,-0.0026483942712116904,decreased
+true_negative,2228,VehiclePrice,"less than 20,000",0.002216125383448817,increased
+true_negative,2228,AgeOfPolicyHolder,51 to 65,-0.0021849429957142476,decreased
+true_negative,2228,VehicleCategory,Sport,-0.0015631477233940243,decreased
+true_negative,2228,AgeOfVehicle,more than 7,-0.001183636105372093,decreased
+true_negative,2228,WeekOfMonth,2,-0.001094696995230647,decreased
+true_negative,2228,Deductible,700,0.0009286724275885203,increased
+true_negative,2228,DayOfWeek,Wednesday,-0.000879269771627474,decreased
+true_negative,2228,MaritalStatus,Married,0.0005474235117060699,increased
+true_negative,2228,DriverRating,2,-0.0003897057083119028,decreased
+true_negative,2228,PastNumberOfClaims,1,0.0003738249371803698,increased
+true_negative,2228,AccidentArea,Urban,-0.0003329827929049508,decreased
+true_negative,2228,MonthClaimed,Mar,0.0002839252895866524,increased
+true_negative,2228,Sex,Male,0.00025856921108282846,increased
+true_negative,2228,NumberOfCars,1 vehicle,-0.00013183030911274006,decreased
+true_negative,2228,AgentType,External,0.0001238376956000948,increased
+true_negative,2228,WeekOfMonthClaimed,3,-7.72664159449897e-05,decreased
+true_negative,2228,Days:Policy-Accident,more than 30,0.0,no_change
+true_negative,2228,Days:Policy-Claim,more than 30,0.0,no_change
+false_negative,158,BasePolicy,Liability,-0.017704902821257786,decreased
+false_negative,158,Month,Sep,-0.01097280505732452,decreased
+false_negative,158,NumberOfCars,2 vehicles,0.0022067556755698374,increased
+false_negative,158,DayOfWeek,Sunday,0.0016188133695489784,increased
+false_negative,158,VehicleCategory,Sport,-0.0012632205443822153,decreased
+false_negative,158,VehiclePrice,"20,000 to 29,000",-0.0012294210826430015,decreased
+false_negative,158,Age,37.0,0.0011463714909319533,increased
+false_negative,158,MonthClaimed,Sep,-0.000969735013756242,decreased
+false_negative,158,WeekOfMonth,2,-0.0009653909934955324,decreased
+false_negative,158,Deductible,400,-0.0008281942849153942,decreased
+false_negative,158,Make,Toyota,0.0007058723966587004,increased
+false_negative,158,MaritalStatus,Married,0.0005623133751259755,increased
+false_negative,158,AgeOfVehicle,7 years,0.0005548326410938793,increased
+false_negative,158,AccidentArea,Urban,-0.00039079017995826727,decreased
+false_negative,158,Sex,Male,0.0003428074084732037,increased
+false_negative,158,AgeOfPolicyHolder,36 to 40,-0.00022484288570170582,decreased
+false_negative,158,DayOfWeekClaimed,Monday,-0.000219964966075124,decreased
+false_negative,158,AgentType,External,0.00013215777723371742,increased
+false_negative,158,DriverRating,1,8.829900938073926e-05,increased
+false_negative,158,WeekOfMonthClaimed,2,6.210818386036265e-05,increased
+false_negative,158,PastNumberOfClaims,none,3.180847293375588e-05,increased
+false_negative,158,Days:Policy-Accident,more than 30,0.0,no_change
+false_negative,158,Days:Policy-Claim,more than 30,0.0,no_change
+near_threshold,424,BasePolicy,Liability,-0.020751623369037006,decreased
+near_threshold,424,Month,Mar,0.0035855236624653033,increased
+near_threshold,424,VehiclePrice,"20,000 to 29,000",-0.002385373934190112,decreased
+near_threshold,424,Age,35.0,0.001706874034548488,increased
+near_threshold,424,VehicleCategory,Sport,-0.0014634727233916196,decreased
+near_threshold,424,MaritalStatus,Single,-0.0014529656189009206,decreased
+near_threshold,424,AgeOfVehicle,6 years,0.000898933265419349,increased
+near_threshold,424,Deductible,400,-0.0008605877393678841,decreased
+near_threshold,424,Make,Toyota,0.0008150665121094153,increased
+near_threshold,424,PastNumberOfClaims,2 to 4,0.0007145808240043971,increased
+near_threshold,424,AccidentArea,Urban,-0.0006465510663274943,decreased
+near_threshold,424,AgeOfPolicyHolder,31 to 35,-0.0005299562189823043,decreased
+near_threshold,424,MonthClaimed,Mar,-0.00047194523998332107,decreased
+near_threshold,424,Sex,Male,0.0004137752543639014,increased
+near_threshold,424,DayOfWeek,Saturday,-0.000376901272426804,decreased
+near_threshold,424,NumberOfCars,1 vehicle,-0.00031602072398573093,decreased
+near_threshold,424,DayOfWeekClaimed,Monday,-0.0003126723111317748,decreased
+near_threshold,424,DriverRating,2,-0.00021166309189722156,decreased
+near_threshold,424,WeekOfMonthClaimed,4,-0.00017928543572141853,decreased
+near_threshold,424,AgentType,External,0.0001503016474341326,increased
+near_threshold,424,WeekOfMonth,4,-8.771734824078621e-05,decreased
+near_threshold,424,Days:Policy-Accident,more than 30,0.0,no_change
+near_threshold,424,Days:Policy-Claim,more than 30,0.0,no_change

@@ -1,0 +1,121 @@
+dataset:
+  input_path: datasets/processed/insurance_claims/carclaims.csv
+  cleaned_path: datasets/processed/insurance_claims/carclaims_cleaned.csv
+  split_output_dir: datasets/processed/insurance_claims/splits
+  target_column: FraudFound
+  year_column: Year
+
+target_mapping:
+  "No": 0
+  "Yes": 1
+
+missing_value_codes:
+  Age:
+    - 0
+  DayOfWeekClaimed:
+    - "0"
+  MonthClaimed:
+    - "0"
+
+splits:
+  train:
+    - 1994
+  validation:
+    - 1995
+  final_test:
+    - 1996
+
+features:
+  primary:
+    - Month
+    - WeekOfMonth
+    - DayOfWeek
+    - Make
+    - AccidentArea
+    - DayOfWeekClaimed
+    - MonthClaimed
+    - WeekOfMonthClaimed
+    - Sex
+    - MaritalStatus
+    - Age
+    - VehicleCategory
+    - VehiclePrice
+    - Deductible
+    - DriverRating
+    - Days:Policy-Accident
+    - Days:Policy-Claim
+    - PastNumberOfClaims
+    - AgeOfVehicle
+    - AgeOfPolicyHolder
+    - AgentType
+    - NumberOfCars
+    - BasePolicy
+  numeric:
+    - WeekOfMonth
+    - WeekOfMonthClaimed
+    - Age
+    - Deductible
+    - DriverRating
+  categorical:
+    - Month
+    - DayOfWeek
+    - Make
+    - AccidentArea
+    - DayOfWeekClaimed
+    - MonthClaimed
+    - Sex
+    - MaritalStatus
+    - VehicleCategory
+    - VehiclePrice
+    - Days:Policy-Accident
+    - Days:Policy-Claim
+    - PastNumberOfClaims
+    - AgeOfVehicle
+    - AgeOfPolicyHolder
+    - AgentType
+    - NumberOfCars
+    - BasePolicy
+  excluded:
+    - PolicyNumber
+    - RepNumber
+    - PolicyType
+    - Fault
+    - PoliceReportFiled
+    - WitnessPresent
+    - NumberOfSuppliments
+    - AddressChange-Claim
+    - Year
+    - FraudFound
+  sensitivity_sets:
+    policy_type_after_semantic_review:
+      additional_features:
+        - PolicyType
+      condition: Resolve the 4987-row PolicyType/VehicleCategory mismatch first.
+    claim_process_fields_after_timestamp_review:
+      additional_features:
+        - Fault
+        - PoliceReportFiled
+        - WitnessPresent
+        - NumberOfSuppliments
+        - AddressChange-Claim
+      condition: Include only fields proven available at the chosen prediction time.
+    representative_group_bias_audit:
+      additional_features:
+        - RepNumber
+      condition: Diagnostic only; use a representative-grouped evaluation design.
+    year_drift_diagnostic:
+      additional_features:
+        - Year
+      condition: Diagnostic for temporal drift only; never the primary predictor set.
+
+preprocessing:
+  numeric_imputation: median
+  categorical_imputation: constant
+  categorical_missing_token: __MISSING__
+  one_hot_unknown_category: ignore
+  scale_numeric_for:
+    - logistic_regression
+  no_numeric_scaling_for:
+    - random_forest
+    - xgboost
+    - lightgbm

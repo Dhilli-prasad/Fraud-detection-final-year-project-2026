@@ -1,0 +1,19 @@
+enabled: true
+
+boundaries:
+  medium:
+    source_strategy: nearest_10_percent_investigation_budget
+  high:
+    source_strategy: precision_at_least_20_percent
+
+categories:
+  - low_risk
+  - medium_risk
+  - high_risk
+
+actions:
+  low_risk: Continue standard claim assessment.
+  medium_risk: Consider additional document verification or manual review.
+  high_risk: Prioritize investigator review.
+
+automatic_claim_approval_or_rejection: false

@@ -1,0 +1,24 @@
+threshold_grid_points: 2001
+
+targets:
+  recall: 0.70
+  precision: 0.20
+  investigation_fraction: 0.10
+
+strategies:
+  maximize_f1: true
+  maximize_f2: true
+  maximize_balanced_accuracy: true
+  default_threshold: 0.5
+
+hypothetical_costs:
+  false_positive_cost_units: 1
+  false_negative_cost_units:
+    - 1
+    - 5
+    - 10
+    - 20
+  disclaimer: Relative research scenarios only; not financial estimates.
+
+outputs:
+  report_dir: reports/threshold_selection

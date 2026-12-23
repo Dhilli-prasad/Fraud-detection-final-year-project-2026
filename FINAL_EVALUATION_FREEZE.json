@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0",
+  "freeze_status": "frozen_before_holdout_access",
+  "frozen_at_utc": "2026-12-23T12:30:51.680634+00:00",
+  "holdout_path": "datasets/processed/insurance_claims/splits/holdout/final_test.csv",
+  "holdout_accessed_before_freeze": false,
+  "threshold": 0.0413937886823599,
+  "candidate": "xgboost",
+  "calibration_method": "sigmoid",
+  "feature_count": 23,
+  "target_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "ci": 0.95
+  },
+  "sha256": {
+    "model": "df45572ae819eb12f5d1965bc6ea602e72eff407a4b5d1ef7e1c11e68b1af773",
+    "metadata": "24c2963d0d4c95ff08f4945a33e061dfab548f319b403bcb62fbc681fa07afc1",
+    "protocol": "494153df075c24c22b9d44078683f7aa17adf881d26ad7e7684450ae453a8bad",
+    "preprocessing_config": "03ff575379dec584b198aa003fabb34dc5b1eee447b1adaa73558cc8d4b13422",
+    "evaluator": "76365508f0dbe7ac7b809c06f0e1edec076f67cd283c148ce694d719a3b09288"
+  }
+}

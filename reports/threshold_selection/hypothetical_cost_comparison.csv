@@ -1,0 +1,5 @@
+false_positive_to_false_negative_cost_ratio,threshold,false_positive_count,false_negative_count,relative_total_cost_units,workload_percent
+1:1,1.0,0,90,90,0.0
+1:5,0.10430337360043147,9,88,449,0.7060333761232349
+1:10,0.09388938394440469,43,84,883,3.1450577663671373
+1:20,0.0413937886823599,1109,9,1289,76.37997432605906

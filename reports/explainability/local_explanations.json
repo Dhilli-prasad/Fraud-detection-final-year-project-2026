@@ -1,0 +1,1332 @@
+[
+  {
+    "status": "ok",
+    "model_name": "xgboost",
+    "model_version": "step_07_08_provisional",
+    "calibration_method": "sigmoid",
+    "calibrated_probability": 0.06377604422244897,
+    "decision_threshold": 0.0413937886823599,
+    "review_recommendation": "manual_review_recommended",
+    "risk_category": null,
+    "deployment_status": "research_only",
+    "explanation_method": "SHAP PermutationExplainer",
+    "explained_output": "FraudFound=1 calibrated positive-class probability",
+    "explanation_units": "calibrated probability on a 0-to-1 scale",
+    "base_value": 0.06318428841226822,
+    "feature_contributions": [
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "20,000 to 29,000",
+        "contribution": -0.003515894318792241,
+        "direction": "decreased"
+      },
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Collision",
+        "contribution": 0.002943521287202556,
+        "direction": "increased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Jan",
+        "contribution": 0.002659674253094914,
+        "direction": "increased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 47.0,
+        "contribution": -0.0025157903133576198,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Single",
+        "contribution": -0.0024698937828696657,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "more than 7",
+        "contribution": -0.002089428937504906,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "41 to 50",
+        "contribution": 0.001693076381504571,
+        "direction": "increased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Jan",
+        "contribution": 0.0016719590588028972,
+        "direction": "increased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 1,
+        "contribution": 0.001497138552085964,
+        "direction": "increased"
+      },
+      {
+        "feature": "WeekOfMonth",
+        "feature_value": 1,
+        "contribution": 0.001126801232309519,
+        "direction": "increased"
+      },
+      {
+        "feature": "AccidentArea",
+        "feature_value": "Urban",
+        "contribution": -0.0008826836806282209,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeek",
+        "feature_value": "Tuesday",
+        "contribution": -0.0007234142133188959,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeekClaimed",
+        "feature_value": "Tuesday",
+        "contribution": 0.0006066362798868626,
+        "direction": "increased"
+      },
+      {
+        "feature": "WeekOfMonthClaimed",
+        "feature_value": 2,
+        "contribution": 0.0005297424793443348,
+        "direction": "increased"
+      },
+      {
+        "feature": "NumberOfCars",
+        "feature_value": "1 vehicle",
+        "contribution": -0.00046396751997156496,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sedan",
+        "contribution": 0.0003462286574927101,
+        "direction": "increased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 400,
+        "contribution": -0.0003440650533634744,
+        "direction": "decreased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "none",
+        "contribution": 0.00022961948895772882,
+        "direction": "increased"
+      },
+      {
+        "feature": "Sex",
+        "feature_value": "Male",
+        "contribution": 0.00020587651004985025,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgentType",
+        "feature_value": "External",
+        "contribution": 0.0001826695488766645,
+        "direction": "increased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Toyota",
+        "contribution": -9.605009962133926e-05,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Days:Policy-Accident",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      },
+      {
+        "feature": "Days:Policy-Claim",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      }
+    ],
+    "top_positive_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Collision",
+        "contribution": 0.002943521287202556,
+        "direction": "increased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Jan",
+        "contribution": 0.002659674253094914,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "41 to 50",
+        "contribution": 0.001693076381504571,
+        "direction": "increased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Jan",
+        "contribution": 0.0016719590588028972,
+        "direction": "increased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 1,
+        "contribution": 0.001497138552085964,
+        "direction": "increased"
+      }
+    ],
+    "top_negative_contributions": [
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "20,000 to 29,000",
+        "contribution": -0.003515894318792241,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 47.0,
+        "contribution": -0.0025157903133576198,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Single",
+        "contribution": -0.0024698937828696657,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "more than 7",
+        "contribution": -0.002089428937504906,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AccidentArea",
+        "feature_value": "Urban",
+        "contribution": -0.0008826836806282209,
+        "direction": "decreased"
+      }
+    ],
+    "reconstruction_residual": -9.71445146547012e-17,
+    "reconstruction_tolerance": 1e-06,
+    "explanation_valid": true,
+    "missing_features": [],
+    "limitations": [
+      "Research-only output; no reliable deployment candidate has been established.",
+      "The validation data were previously used in model selection and are not an independent external evaluation.",
+      "The historical dataset has weak discrimination and a high false-positive rate.",
+      "SHAP describes model behavior, not causation, wrongdoing, or proof of fraud.",
+      "Risk tiers remain disabled; no claim may be automatically rejected."
+    ],
+    "unknown_category_warnings": [],
+    "explanation_text": {
+      "language": "en",
+      "summary": "The experimental model flagged this claim for possible investigator review.",
+      "contribution_statements": [
+        "VehiclePrice decreased the model's estimated probability relative to its reference prediction.",
+        "BasePolicy increased the model's estimated probability relative to its reference prediction.",
+        "Month increased the model's estimated probability relative to its reference prediction.",
+        "Age decreased the model's estimated probability relative to its reference prediction.",
+        "MaritalStatus decreased the model's estimated probability relative to its reference prediction.",
+        "AgeOfVehicle decreased the model's estimated probability relative to its reference prediction.",
+        "AgeOfPolicyHolder increased the model's estimated probability relative to its reference prediction.",
+        "MonthClaimed increased the model's estimated probability relative to its reference prediction.",
+        "DriverRating increased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonth increased the model's estimated probability relative to its reference prediction.",
+        "AccidentArea decreased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeek decreased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeekClaimed increased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonthClaimed increased the model's estimated probability relative to its reference prediction.",
+        "NumberOfCars decreased the model's estimated probability relative to its reference prediction.",
+        "VehicleCategory increased the model's estimated probability relative to its reference prediction.",
+        "Deductible decreased the model's estimated probability relative to its reference prediction.",
+        "PastNumberOfClaims increased the model's estimated probability relative to its reference prediction.",
+        "Sex increased the model's estimated probability relative to its reference prediction.",
+        "AgentType increased the model's estimated probability relative to its reference prediction.",
+        "Make decreased the model's estimated probability relative to its reference prediction."
+      ],
+      "warning": "This experimental model has weak discrimination and a high false-positive rate. Its score is not proof of fraud and must not automatically reject a claim.",
+      "future_translation_ready": true,
+      "telugu_translation_included": false
+    },
+    "case_type": "true_positive",
+    "source_validation_row_ordinal": 2928,
+    "actual_historical_label": 1,
+    "waterfall_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_true_positive_waterfall.png",
+    "force_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_true_positive_force.png"
+  },
+  {
+    "status": "ok",
+    "model_name": "xgboost",
+    "model_version": "step_07_08_provisional",
+    "calibration_method": "sigmoid",
+    "calibrated_probability": 0.06489479021891094,
+    "decision_threshold": 0.0413937886823599,
+    "review_recommendation": "manual_review_recommended",
+    "risk_category": null,
+    "deployment_status": "research_only",
+    "explanation_method": "SHAP PermutationExplainer",
+    "explained_output": "FraudFound=1 calibrated positive-class probability",
+    "explanation_units": "calibrated probability on a 0-to-1 scale",
+    "base_value": 0.06318428841226822,
+    "feature_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Collision",
+        "contribution": 0.00502604135795741,
+        "direction": "increased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 59.0,
+        "contribution": -0.003717861535831219,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Ford",
+        "contribution": 0.002869268944318111,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "more than 7",
+        "contribution": -0.0027205426081574804,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Jan",
+        "contribution": 0.002317720956446216,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "51 to 65",
+        "contribution": -0.002305675125050907,
+        "direction": "decreased"
+      },
+      {
+        "feature": "WeekOfMonth",
+        "feature_value": 1,
+        "contribution": 0.0015307826673364514,
+        "direction": "increased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Jan",
+        "contribution": 0.0012775796521201851,
+        "direction": "increased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "more than 69,000",
+        "contribution": -0.0010482462344224286,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 3,
+        "contribution": -0.0009594993601583918,
+        "direction": "decreased"
+      },
+      {
+        "feature": "WeekOfMonthClaimed",
+        "feature_value": 2,
+        "contribution": 0.0009215137560748925,
+        "direction": "increased"
+      },
+      {
+        "feature": "DayOfWeek",
+        "feature_value": "Friday",
+        "contribution": -0.0008866055385805816,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AccidentArea",
+        "feature_value": "Urban",
+        "contribution": -0.0006954178018788726,
+        "direction": "decreased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "1",
+        "contribution": 0.0004995777114047209,
+        "direction": "increased"
+      },
+      {
+        "feature": "NumberOfCars",
+        "feature_value": "1 vehicle",
+        "contribution": -0.0004702285027416882,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 400,
+        "contribution": -0.00034204426541466215,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeekClaimed",
+        "feature_value": "Monday",
+        "contribution": -0.00023561108327009236,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Married",
+        "contribution": 0.00020542418293868075,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgentType",
+        "feature_value": "External",
+        "contribution": 0.00017425979263197,
+        "direction": "increased"
+      },
+      {
+        "feature": "Sex",
+        "feature_value": "Male",
+        "contribution": 0.00017225632631935432,
+        "direction": "increased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sedan",
+        "contribution": 9.78085146009066e-05,
+        "direction": "increased"
+      },
+      {
+        "feature": "Days:Policy-Accident",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      },
+      {
+        "feature": "Days:Policy-Claim",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      }
+    ],
+    "top_positive_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Collision",
+        "contribution": 0.00502604135795741,
+        "direction": "increased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Ford",
+        "contribution": 0.002869268944318111,
+        "direction": "increased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Jan",
+        "contribution": 0.002317720956446216,
+        "direction": "increased"
+      },
+      {
+        "feature": "WeekOfMonth",
+        "feature_value": 1,
+        "contribution": 0.0015307826673364514,
+        "direction": "increased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Jan",
+        "contribution": 0.0012775796521201851,
+        "direction": "increased"
+      }
+    ],
+    "top_negative_contributions": [
+      {
+        "feature": "Age",
+        "feature_value": 59.0,
+        "contribution": -0.003717861535831219,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "more than 7",
+        "contribution": -0.0027205426081574804,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "51 to 65",
+        "contribution": -0.002305675125050907,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "more than 69,000",
+        "contribution": -0.0010482462344224286,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 3,
+        "contribution": -0.0009594993601583918,
+        "direction": "decreased"
+      }
+    ],
+    "reconstruction_residual": -1.3877787807814457e-16,
+    "reconstruction_tolerance": 1e-06,
+    "explanation_valid": true,
+    "missing_features": [],
+    "limitations": [
+      "Research-only output; no reliable deployment candidate has been established.",
+      "The validation data were previously used in model selection and are not an independent external evaluation.",
+      "The historical dataset has weak discrimination and a high false-positive rate.",
+      "SHAP describes model behavior, not causation, wrongdoing, or proof of fraud.",
+      "Risk tiers remain disabled; no claim may be automatically rejected."
+    ],
+    "unknown_category_warnings": [],
+    "explanation_text": {
+      "language": "en",
+      "summary": "The experimental model flagged this claim for possible investigator review.",
+      "contribution_statements": [
+        "BasePolicy increased the model's estimated probability relative to its reference prediction.",
+        "Age decreased the model's estimated probability relative to its reference prediction.",
+        "Make increased the model's estimated probability relative to its reference prediction.",
+        "AgeOfVehicle decreased the model's estimated probability relative to its reference prediction.",
+        "MonthClaimed increased the model's estimated probability relative to its reference prediction.",
+        "AgeOfPolicyHolder decreased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonth increased the model's estimated probability relative to its reference prediction.",
+        "Month increased the model's estimated probability relative to its reference prediction.",
+        "VehiclePrice decreased the model's estimated probability relative to its reference prediction.",
+        "DriverRating decreased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonthClaimed increased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeek decreased the model's estimated probability relative to its reference prediction.",
+        "AccidentArea decreased the model's estimated probability relative to its reference prediction.",
+        "PastNumberOfClaims increased the model's estimated probability relative to its reference prediction.",
+        "NumberOfCars decreased the model's estimated probability relative to its reference prediction.",
+        "Deductible decreased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeekClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "MaritalStatus increased the model's estimated probability relative to its reference prediction.",
+        "AgentType increased the model's estimated probability relative to its reference prediction.",
+        "Sex increased the model's estimated probability relative to its reference prediction.",
+        "VehicleCategory increased the model's estimated probability relative to its reference prediction."
+      ],
+      "warning": "This experimental model has weak discrimination and a high false-positive rate. Its score is not proof of fraud and must not automatically reject a claim.",
+      "future_translation_ready": true,
+      "telugu_translation_included": false
+    },
+    "case_type": "false_positive",
+    "source_validation_row_ordinal": 2596,
+    "actual_historical_label": 0,
+    "waterfall_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_false_positive_waterfall.png",
+    "force_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_false_positive_force.png"
+  },
+  {
+    "status": "ok",
+    "model_name": "xgboost",
+    "model_version": "step_07_08_provisional",
+    "calibration_method": "sigmoid",
+    "calibrated_probability": 0.03550735253384331,
+    "decision_threshold": 0.0413937886823599,
+    "review_recommendation": "standard_assessment",
+    "risk_category": null,
+    "deployment_status": "research_only",
+    "explanation_method": "SHAP PermutationExplainer",
+    "explained_output": "FraudFound=1 calibrated positive-class probability",
+    "explanation_units": "calibrated probability on a 0-to-1 scale",
+    "base_value": 0.06318428841226822,
+    "feature_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Liability",
+        "contribution": -0.018776717314987992,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 58.0,
+        "contribution": -0.0036609610441883204,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Mar",
+        "contribution": 0.0035814784607928925,
+        "direction": "increased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Pontiac",
+        "contribution": -0.0030672413474100192,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeekClaimed",
+        "feature_value": "Thursday",
+        "contribution": -0.0026483942712116904,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "less than 20,000",
+        "contribution": 0.002216125383448817,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "51 to 65",
+        "contribution": -0.0021849429957142476,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sport",
+        "contribution": -0.0015631477233940243,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "more than 7",
+        "contribution": -0.001183636105372093,
+        "direction": "decreased"
+      },
+      {
+        "feature": "WeekOfMonth",
+        "feature_value": 2,
+        "contribution": -0.001094696995230647,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 700,
+        "contribution": 0.0009286724275885203,
+        "direction": "increased"
+      },
+      {
+        "feature": "DayOfWeek",
+        "feature_value": "Wednesday",
+        "contribution": -0.000879269771627474,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Married",
+        "contribution": 0.0005474235117060699,
+        "direction": "increased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 2,
+        "contribution": -0.0003897057083119028,
+        "direction": "decreased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "1",
+        "contribution": 0.0003738249371803698,
+        "direction": "increased"
+      },
+      {
+        "feature": "AccidentArea",
+        "feature_value": "Urban",
+        "contribution": -0.0003329827929049508,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Mar",
+        "contribution": 0.0002839252895866524,
+        "direction": "increased"
+      },
+      {
+        "feature": "Sex",
+        "feature_value": "Male",
+        "contribution": 0.00025856921108282846,
+        "direction": "increased"
+      },
+      {
+        "feature": "NumberOfCars",
+        "feature_value": "1 vehicle",
+        "contribution": -0.00013183030911274006,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgentType",
+        "feature_value": "External",
+        "contribution": 0.0001238376956000948,
+        "direction": "increased"
+      },
+      {
+        "feature": "WeekOfMonthClaimed",
+        "feature_value": 3,
+        "contribution": -7.72664159449897e-05,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Days:Policy-Accident",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      },
+      {
+        "feature": "Days:Policy-Claim",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      }
+    ],
+    "top_positive_contributions": [
+      {
+        "feature": "Month",
+        "feature_value": "Mar",
+        "contribution": 0.0035814784607928925,
+        "direction": "increased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "less than 20,000",
+        "contribution": 0.002216125383448817,
+        "direction": "increased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 700,
+        "contribution": 0.0009286724275885203,
+        "direction": "increased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Married",
+        "contribution": 0.0005474235117060699,
+        "direction": "increased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "1",
+        "contribution": 0.0003738249371803698,
+        "direction": "increased"
+      }
+    ],
+    "top_negative_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Liability",
+        "contribution": -0.018776717314987992,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 58.0,
+        "contribution": -0.0036609610441883204,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Pontiac",
+        "contribution": -0.0030672413474100192,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeekClaimed",
+        "feature_value": "Thursday",
+        "contribution": -0.0026483942712116904,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "51 to 65",
+        "contribution": -0.0021849429957142476,
+        "direction": "decreased"
+      }
+    ],
+    "reconstruction_residual": 6.938893903907228e-17,
+    "reconstruction_tolerance": 1e-06,
+    "explanation_valid": true,
+    "missing_features": [],
+    "limitations": [
+      "Research-only output; no reliable deployment candidate has been established.",
+      "The validation data were previously used in model selection and are not an independent external evaluation.",
+      "The historical dataset has weak discrimination and a high false-positive rate.",
+      "SHAP describes model behavior, not causation, wrongdoing, or proof of fraud.",
+      "Risk tiers remain disabled; no claim may be automatically rejected."
+    ],
+    "unknown_category_warnings": [],
+    "explanation_text": {
+      "language": "en",
+      "summary": "The experimental model did not flag this claim for review at the frozen research threshold.",
+      "contribution_statements": [
+        "BasePolicy decreased the model's estimated probability relative to its reference prediction.",
+        "Age decreased the model's estimated probability relative to its reference prediction.",
+        "Month increased the model's estimated probability relative to its reference prediction.",
+        "Make decreased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeekClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "VehiclePrice increased the model's estimated probability relative to its reference prediction.",
+        "AgeOfPolicyHolder decreased the model's estimated probability relative to its reference prediction.",
+        "VehicleCategory decreased the model's estimated probability relative to its reference prediction.",
+        "AgeOfVehicle decreased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonth decreased the model's estimated probability relative to its reference prediction.",
+        "Deductible increased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeek decreased the model's estimated probability relative to its reference prediction.",
+        "MaritalStatus increased the model's estimated probability relative to its reference prediction.",
+        "DriverRating decreased the model's estimated probability relative to its reference prediction.",
+        "PastNumberOfClaims increased the model's estimated probability relative to its reference prediction.",
+        "AccidentArea decreased the model's estimated probability relative to its reference prediction.",
+        "MonthClaimed increased the model's estimated probability relative to its reference prediction.",
+        "Sex increased the model's estimated probability relative to its reference prediction.",
+        "NumberOfCars decreased the model's estimated probability relative to its reference prediction.",
+        "AgentType increased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonthClaimed decreased the model's estimated probability relative to its reference prediction."
+      ],
+      "warning": "This experimental model has weak discrimination and a high false-positive rate. Its score is not proof of fraud and must not automatically reject a claim.",
+      "future_translation_ready": true,
+      "telugu_translation_included": false
+    },
+    "case_type": "true_negative",
+    "source_validation_row_ordinal": 2228,
+    "actual_historical_label": 0,
+    "waterfall_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_true_negative_waterfall.png",
+    "force_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_true_negative_force.png"
+  },
+  {
+    "status": "ok",
+    "model_name": "xgboost",
+    "model_version": "step_07_08_provisional",
+    "calibration_method": "sigmoid",
+    "calibrated_probability": 0.035867160383569505,
+    "decision_threshold": 0.0413937886823599,
+    "review_recommendation": "standard_assessment",
+    "risk_category": null,
+    "deployment_status": "research_only",
+    "explanation_method": "SHAP PermutationExplainer",
+    "explained_output": "FraudFound=1 calibrated positive-class probability",
+    "explanation_units": "calibrated probability on a 0-to-1 scale",
+    "base_value": 0.06318428841226822,
+    "feature_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Liability",
+        "contribution": -0.017704902821257786,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Sep",
+        "contribution": -0.01097280505732452,
+        "direction": "decreased"
+      },
+      {
+        "feature": "NumberOfCars",
+        "feature_value": "2 vehicles",
+        "contribution": 0.0022067556755698374,
+        "direction": "increased"
+      },
+      {
+        "feature": "DayOfWeek",
+        "feature_value": "Sunday",
+        "contribution": 0.0016188133695489784,
+        "direction": "increased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sport",
+        "contribution": -0.0012632205443822153,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "20,000 to 29,000",
+        "contribution": -0.0012294210826430015,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 37.0,
+        "contribution": 0.0011463714909319533,
+        "direction": "increased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Sep",
+        "contribution": -0.000969735013756242,
+        "direction": "decreased"
+      },
+      {
+        "feature": "WeekOfMonth",
+        "feature_value": 2,
+        "contribution": -0.0009653909934955324,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 400,
+        "contribution": -0.0008281942849153942,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Toyota",
+        "contribution": 0.0007058723966587004,
+        "direction": "increased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Married",
+        "contribution": 0.0005623133751259755,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "7 years",
+        "contribution": 0.0005548326410938793,
+        "direction": "increased"
+      },
+      {
+        "feature": "AccidentArea",
+        "feature_value": "Urban",
+        "contribution": -0.00039079017995826727,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Sex",
+        "feature_value": "Male",
+        "contribution": 0.0003428074084732037,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "36 to 40",
+        "contribution": -0.00022484288570170582,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeekClaimed",
+        "feature_value": "Monday",
+        "contribution": -0.000219964966075124,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgentType",
+        "feature_value": "External",
+        "contribution": 0.00013215777723371742,
+        "direction": "increased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 1,
+        "contribution": 8.829900938073926e-05,
+        "direction": "increased"
+      },
+      {
+        "feature": "WeekOfMonthClaimed",
+        "feature_value": 2,
+        "contribution": 6.210818386036265e-05,
+        "direction": "increased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "none",
+        "contribution": 3.180847293375588e-05,
+        "direction": "increased"
+      },
+      {
+        "feature": "Days:Policy-Accident",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      },
+      {
+        "feature": "Days:Policy-Claim",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      }
+    ],
+    "top_positive_contributions": [
+      {
+        "feature": "NumberOfCars",
+        "feature_value": "2 vehicles",
+        "contribution": 0.0022067556755698374,
+        "direction": "increased"
+      },
+      {
+        "feature": "DayOfWeek",
+        "feature_value": "Sunday",
+        "contribution": 0.0016188133695489784,
+        "direction": "increased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 37.0,
+        "contribution": 0.0011463714909319533,
+        "direction": "increased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Toyota",
+        "contribution": 0.0007058723966587004,
+        "direction": "increased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Married",
+        "contribution": 0.0005623133751259755,
+        "direction": "increased"
+      }
+    ],
+    "top_negative_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Liability",
+        "contribution": -0.017704902821257786,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Sep",
+        "contribution": -0.01097280505732452,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sport",
+        "contribution": -0.0012632205443822153,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "20,000 to 29,000",
+        "contribution": -0.0012294210826430015,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Sep",
+        "contribution": -0.000969735013756242,
+        "direction": "decreased"
+      }
+    ],
+    "reconstruction_residual": 3.469446951953614e-17,
+    "reconstruction_tolerance": 1e-06,
+    "explanation_valid": true,
+    "missing_features": [],
+    "limitations": [
+      "Research-only output; no reliable deployment candidate has been established.",
+      "The validation data were previously used in model selection and are not an independent external evaluation.",
+      "The historical dataset has weak discrimination and a high false-positive rate.",
+      "SHAP describes model behavior, not causation, wrongdoing, or proof of fraud.",
+      "Risk tiers remain disabled; no claim may be automatically rejected."
+    ],
+    "unknown_category_warnings": [],
+    "explanation_text": {
+      "language": "en",
+      "summary": "The experimental model did not flag this claim for review at the frozen research threshold.",
+      "contribution_statements": [
+        "BasePolicy decreased the model's estimated probability relative to its reference prediction.",
+        "Month decreased the model's estimated probability relative to its reference prediction.",
+        "NumberOfCars increased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeek increased the model's estimated probability relative to its reference prediction.",
+        "VehicleCategory decreased the model's estimated probability relative to its reference prediction.",
+        "VehiclePrice decreased the model's estimated probability relative to its reference prediction.",
+        "Age increased the model's estimated probability relative to its reference prediction.",
+        "MonthClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonth decreased the model's estimated probability relative to its reference prediction.",
+        "Deductible decreased the model's estimated probability relative to its reference prediction.",
+        "Make increased the model's estimated probability relative to its reference prediction.",
+        "MaritalStatus increased the model's estimated probability relative to its reference prediction.",
+        "AgeOfVehicle increased the model's estimated probability relative to its reference prediction.",
+        "AccidentArea decreased the model's estimated probability relative to its reference prediction.",
+        "Sex increased the model's estimated probability relative to its reference prediction.",
+        "AgeOfPolicyHolder decreased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeekClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "AgentType increased the model's estimated probability relative to its reference prediction.",
+        "DriverRating increased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonthClaimed increased the model's estimated probability relative to its reference prediction.",
+        "PastNumberOfClaims increased the model's estimated probability relative to its reference prediction."
+      ],
+      "warning": "This experimental model has weak discrimination and a high false-positive rate. Its score is not proof of fraud and must not automatically reject a claim.",
+      "future_translation_ready": true,
+      "telugu_translation_included": false
+    },
+    "case_type": "false_negative",
+    "source_validation_row_ordinal": 158,
+    "actual_historical_label": 1,
+    "waterfall_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_false_negative_waterfall.png",
+    "force_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_false_negative_force.png"
+  },
+  {
+    "status": "ok",
+    "model_name": "xgboost",
+    "model_version": "step_07_08_provisional",
+    "calibration_method": "sigmoid",
+    "calibrated_probability": 0.04142260751902889,
+    "decision_threshold": 0.0413937886823599,
+    "review_recommendation": "manual_review_recommended",
+    "risk_category": null,
+    "deployment_status": "research_only",
+    "explanation_method": "SHAP PermutationExplainer",
+    "explained_output": "FraudFound=1 calibrated positive-class probability",
+    "explanation_units": "calibrated probability on a 0-to-1 scale",
+    "base_value": 0.06318428841226822,
+    "feature_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Liability",
+        "contribution": -0.020751623369037006,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Month",
+        "feature_value": "Mar",
+        "contribution": 0.0035855236624653033,
+        "direction": "increased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "20,000 to 29,000",
+        "contribution": -0.002385373934190112,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 35.0,
+        "contribution": 0.001706874034548488,
+        "direction": "increased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sport",
+        "contribution": -0.0014634727233916196,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Single",
+        "contribution": -0.0014529656189009206,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "6 years",
+        "contribution": 0.000898933265419349,
+        "direction": "increased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 400,
+        "contribution": -0.0008605877393678841,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Toyota",
+        "contribution": 0.0008150665121094153,
+        "direction": "increased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "2 to 4",
+        "contribution": 0.0007145808240043971,
+        "direction": "increased"
+      },
+      {
+        "feature": "AccidentArea",
+        "feature_value": "Urban",
+        "contribution": -0.0006465510663274943,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "feature_value": "31 to 35",
+        "contribution": -0.0005299562189823043,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MonthClaimed",
+        "feature_value": "Mar",
+        "contribution": -0.00047194523998332107,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Sex",
+        "feature_value": "Male",
+        "contribution": 0.0004137752543639014,
+        "direction": "increased"
+      },
+      {
+        "feature": "DayOfWeek",
+        "feature_value": "Saturday",
+        "contribution": -0.000376901272426804,
+        "direction": "decreased"
+      },
+      {
+        "feature": "NumberOfCars",
+        "feature_value": "1 vehicle",
+        "contribution": -0.00031602072398573093,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DayOfWeekClaimed",
+        "feature_value": "Monday",
+        "contribution": -0.0003126723111317748,
+        "direction": "decreased"
+      },
+      {
+        "feature": "DriverRating",
+        "feature_value": 2,
+        "contribution": -0.00021166309189722156,
+        "direction": "decreased"
+      },
+      {
+        "feature": "WeekOfMonthClaimed",
+        "feature_value": 4,
+        "contribution": -0.00017928543572141853,
+        "direction": "decreased"
+      },
+      {
+        "feature": "AgentType",
+        "feature_value": "External",
+        "contribution": 0.0001503016474341326,
+        "direction": "increased"
+      },
+      {
+        "feature": "WeekOfMonth",
+        "feature_value": 4,
+        "contribution": -8.771734824078621e-05,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Days:Policy-Accident",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      },
+      {
+        "feature": "Days:Policy-Claim",
+        "feature_value": "more than 30",
+        "contribution": 0.0,
+        "direction": "no_change"
+      }
+    ],
+    "top_positive_contributions": [
+      {
+        "feature": "Month",
+        "feature_value": "Mar",
+        "contribution": 0.0035855236624653033,
+        "direction": "increased"
+      },
+      {
+        "feature": "Age",
+        "feature_value": 35.0,
+        "contribution": 0.001706874034548488,
+        "direction": "increased"
+      },
+      {
+        "feature": "AgeOfVehicle",
+        "feature_value": "6 years",
+        "contribution": 0.000898933265419349,
+        "direction": "increased"
+      },
+      {
+        "feature": "Make",
+        "feature_value": "Toyota",
+        "contribution": 0.0008150665121094153,
+        "direction": "increased"
+      },
+      {
+        "feature": "PastNumberOfClaims",
+        "feature_value": "2 to 4",
+        "contribution": 0.0007145808240043971,
+        "direction": "increased"
+      }
+    ],
+    "top_negative_contributions": [
+      {
+        "feature": "BasePolicy",
+        "feature_value": "Liability",
+        "contribution": -0.020751623369037006,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehiclePrice",
+        "feature_value": "20,000 to 29,000",
+        "contribution": -0.002385373934190112,
+        "direction": "decreased"
+      },
+      {
+        "feature": "VehicleCategory",
+        "feature_value": "Sport",
+        "contribution": -0.0014634727233916196,
+        "direction": "decreased"
+      },
+      {
+        "feature": "MaritalStatus",
+        "feature_value": "Single",
+        "contribution": -0.0014529656189009206,
+        "direction": "decreased"
+      },
+      {
+        "feature": "Deductible",
+        "feature_value": 400,
+        "contribution": -0.0008605877393678841,
+        "direction": "decreased"
+      }
+    ],
+    "reconstruction_residual": -7.632783294297951e-17,
+    "reconstruction_tolerance": 1e-06,
+    "explanation_valid": true,
+    "missing_features": [],
+    "limitations": [
+      "Research-only output; no reliable deployment candidate has been established.",
+      "The validation data were previously used in model selection and are not an independent external evaluation.",
+      "The historical dataset has weak discrimination and a high false-positive rate.",
+      "SHAP describes model behavior, not causation, wrongdoing, or proof of fraud.",
+      "Risk tiers remain disabled; no claim may be automatically rejected."
+    ],
+    "unknown_category_warnings": [],
+    "explanation_text": {
+      "language": "en",
+      "summary": "The experimental model flagged this claim for possible investigator review.",
+      "contribution_statements": [
+        "BasePolicy decreased the model's estimated probability relative to its reference prediction.",
+        "Month increased the model's estimated probability relative to its reference prediction.",
+        "VehiclePrice decreased the model's estimated probability relative to its reference prediction.",
+        "Age increased the model's estimated probability relative to its reference prediction.",
+        "VehicleCategory decreased the model's estimated probability relative to its reference prediction.",
+        "MaritalStatus decreased the model's estimated probability relative to its reference prediction.",
+        "AgeOfVehicle increased the model's estimated probability relative to its reference prediction.",
+        "Deductible decreased the model's estimated probability relative to its reference prediction.",
+        "Make increased the model's estimated probability relative to its reference prediction.",
+        "PastNumberOfClaims increased the model's estimated probability relative to its reference prediction.",
+        "AccidentArea decreased the model's estimated probability relative to its reference prediction.",
+        "AgeOfPolicyHolder decreased the model's estimated probability relative to its reference prediction.",
+        "MonthClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "Sex increased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeek decreased the model's estimated probability relative to its reference prediction.",
+        "NumberOfCars decreased the model's estimated probability relative to its reference prediction.",
+        "DayOfWeekClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "DriverRating decreased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonthClaimed decreased the model's estimated probability relative to its reference prediction.",
+        "AgentType increased the model's estimated probability relative to its reference prediction.",
+        "WeekOfMonth decreased the model's estimated probability relative to its reference prediction."
+      ],
+      "warning": "This experimental model has weak discrimination and a high false-positive rate. Its score is not proof of fraud and must not automatically reject a claim.",
+      "future_translation_ready": true,
+      "telugu_translation_included": false
+    },
+    "case_type": "near_threshold",
+    "source_validation_row_ordinal": 424,
+    "actual_historical_label": 0,
+    "waterfall_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_near_threshold_waterfall.png",
+    "force_plot": "E:\\ml-insurance vehicle project2026\\reports\\explainability\\plots\\local_near_threshold_force.png"
+  }
+]
