@@ -136,6 +136,7 @@ From the project root in PowerShell:
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python -m pip install -r requirements-chatbot.txt
 streamlit run app.py
 ```
@@ -175,10 +176,14 @@ off until the project owner separately approves paid API requests and enables
 
 ## Streamlit Community Cloud deployment
 
-The root `runtime.txt` selects Python 3.12. Streamlit Cloud installs the
-root `requirements.txt` and runs `app.py`; local Windows paths are resolved
-from the source file with `pathlib`, so the application does not depend on a
-drive letter or current working directory.
+Streamlit Cloud installs the root `requirements.txt` and runs `app.py`.
+Select Python **3.12** in the Cloud app's **Advanced settings**; Community
+Cloud does not use `runtime.txt` to select Python. The root requirements now
+contain only the dashboard runtime packages. Research and test-only packages
+are in `requirements-dev.txt`; optional RAG/Gemini and OCR packages remain in
+their separate profiles. Local Windows paths are resolved from source files
+with `pathlib`, so application paths do not depend on a drive letter or
+current working directory.
 
 The minimum authorized files for tabular research assessment are
 `artifacts/selected_model/provisional_calibrated_model.joblib` and its
@@ -187,6 +192,11 @@ matching `provisional_calibrated_model.json`. They are currently excluded by
 the owner authorizes a deployment channel for these frozen files. Keep the
 joblib and metadata from the same frozen release; do not retrain or regenerate
 either. The metadata alone supports the schema/status display, not prediction.
+Before staging an authorized private deployment copy, verify both files from
+the project root with `python scripts/verify_cloud_artifacts.py`. The check
+compares file hashes with `FINAL_EVALUATION_FREEZE.json`; it does not load the
+pickle or access any dataset. Keep the tracked freeze record in the deployment
+checkout; the app uses it to reject missing or modified artifacts before load.
 
 The validated local SHAP service additionally requires
 `artifacts/explainability/explanation_manifest.json` and the authorized
@@ -206,6 +216,7 @@ GEMINI_API_KEY = "your-key"
 GEMINI_API_ENABLED = "false"
 GEMINI_PAID_CALLS_APPROVED = "false"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+INSUREAI_PUBLIC_DEMO_MODE = "true"
 ```
 
 Secrets are read at runtime and are never displayed. Both call gates default
@@ -218,6 +229,13 @@ Cloud storage is ephemeral and the prototype has no authentication or
 encryption. Do not submit real claimant information or private images to a
 public Cloud deployment. Missing artifacts and optional services show an
 unavailable status and do not produce substitute predictions.
+
+For a public Community Cloud app, set
+`INSUREAI_PUBLIC_DEMO_MODE = "true"` in Streamlit Secrets. This disables all
+claim record, registration, image, interactive explanation, and assistant
+workflows and leaves only documentation and service status. A deployment
+without this flag has the local research workflow enabled; do not share it
+publicly. The setting is a deployment safety gate, not authentication.
 
 Run the complete suite with the known workspace-safe temporary directory:
 

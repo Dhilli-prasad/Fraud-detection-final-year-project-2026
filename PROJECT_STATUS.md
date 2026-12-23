@@ -4,6 +4,17 @@
 **Status reviewed:** 2026-12-23  
 **Overall:** Steps 1?9 are documented complete. Steps 10?11 remain partially complete because authorized damage/severity/plate datasets and model weights are missing. Step 12 has project-methodology RAG. Step 13.6 configured the local Gemini key and Flash-Lite model, but two approved smoke attempts returned `api_unavailable` and live response evaluation stopped. Step 13 is integrated. Step 14 completed one frozen, aggregate-only 1996 holdout evaluation under a pre-registered protocol; the holdout is sealed again. Step 15 documentation is drafted; data-dependent visual modules and Gemini response quality remain incomplete.
 
+## Streamlit Community Cloud deployment review (2026-12-23)
+
+- Root cause: `read_metadata()` previously read a local metadata JSON unconditionally. The selected model and metadata live under `artifacts/`, which `.gitignore` excludes, so a clean Cloud checkout has neither. Missing metadata now produces an unavailable state and pages requiring the frozen schema stop without prediction.
+- The public source repository must not gain private claim databases, evidence images, datasets, or unapproved model files. The Cloud app can safely display status and research documentation without them; tabular inference remains blocked until the exact frozen model and metadata are authorized for a restricted deployment channel.
+- Added `scripts/verify_cloud_artifacts.py`; it verifies model and metadata against hashes in `FINAL_EVALUATION_FREEZE.json` without loading pickle files or accessing dataset partitions. Local copies matched the frozen hashes during this review.
+- Public mode (`INSUREAI_PUBLIC_DEMO_MODE=true` in Streamlit Secrets) disables user claim, registration, image, explanation, assistant, and storage workflows. This reduces public exposure but does not provide authentication or act as a security boundary. Never enter real claim information in this prototype.
+- The root requirements now target the dashboard only. Development/test, optional Gemini/RAG, and OCR packages are separated into their existing/new profiles. Select Python 3.12 in Streamlit Community Cloud Advanced settings; `runtime.txt` does not select Community Cloud's Python version. Python 3.14 deployment is not verified.
+- `CLOUD_DEPLOYMENT_REPORT.md` records the repository audit, artifact minimums, dependency/runtime notes, deployment restrictions, verification scope, and source-only Git commands.
+- Full suite after these deployment changes: **148 passed** on local Python 3.12.10. A clean-root test rendered all ten pages with model/data paths absent; missing/corrupt metadata and a corrupt model file were checked without producing substitute outputs.
+- No frozen artifact, model threshold, dataset, secret, or claim record was modified or uploaded. The 1996 test set was not accessed. No Cloud deployment, paid Gemini request, commit, or push was performed.
+
 ## Verified milestone progress
 
 | Step | Status | Evidence / qualification |

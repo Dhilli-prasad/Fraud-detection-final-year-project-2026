@@ -52,6 +52,11 @@ def claim_needs_manual_review(claim: dict[str, Any]) -> bool:
 
 def overview() -> None:
     _header("Overview", "Local research workspace for structured claim review and evidence handling.")
+    if services.public_demo_mode():
+        st.warning("Public demo mode is enabled. Claim records, registration values, and image uploads are disabled. Use this hosted app only to inspect service availability and published research documentation.")
+        model_available = services.frozen_artifacts_verified() and bool(services.read_metadata().get("feature_schema"))
+        st.status("Frozen research model available" if model_available else "Model unavailable", state="complete" if model_available else "error")
+        return
     claims = _store().list()
     complete = sum(x["status"] == "assessed" for x in claims)
     pending = sum(x["status"] != "assessed" for x in claims)
@@ -61,7 +66,7 @@ def overview() -> None:
     b.metric("Manual review needed", manual)
     c.metric("Completed assessments", complete)
     d.metric("Pending / draft", pending)
-    model_available = services.MODEL.is_file()
+    model_available = services.frozen_artifacts_verified()
     st.status("Frozen research model available" if model_available else "Model unavailable", state="complete" if model_available else "error")
     st.caption(f"InsureAI application {services.read_metadata().get('model_version', 'research build')} · Python runtime")
     st.warning("Research only. A model score is not proof of fraud or legitimacy and cannot automatically reject a claim. Historical benchmark performance is weak and does not establish performance on modern Indian claims.")
@@ -70,6 +75,9 @@ def overview() -> None:
 
 def new_claim() -> None:
     _header("New claim submission", "Save a draft first, then confirm all required structured fields before assessment.")
+    if services.public_demo_mode():
+        st.info("Claim submission is disabled in public demo mode. No records or uploads are accepted.")
+        return
     metadata = services.read_metadata()
     schema = metadata.get("feature_schema")
     if not schema or not services.MODEL.is_file():
@@ -120,6 +128,9 @@ def new_claim() -> None:
 
 def risk_assessment() -> None:
     _header("Claim risk assessment", "Frozen calibrated XGBoost model. Human review only; no risk tiers.")
+    if services.public_demo_mode():
+        st.info("Claim assessment is disabled in public demo mode. No user supplied claim inputs are processed.")
+        return
     claim = _selected_claim()
     if claim is None:
         return
@@ -157,6 +168,9 @@ def risk_assessment() -> None:
 
 def damage_analysis() -> None:
     _header("Vehicle damage analysis", "Visual findings remain separate from tabular probabilities.")
+    if services.public_demo_mode():
+        st.info("Image uploads and visual assessments are disabled in public demo mode.")
+        return
     claim = _selected_claim()
     if claim is None:
         return
@@ -181,6 +195,9 @@ def damage_analysis() -> None:
 
 def registration_verification() -> None:
     _header("Registration verification", "Plate localization is unavailable. Upload a manually cropped plate to run local CPU OCR; every result requires reviewer confirmation.")
+    if services.public_demo_mode():
+        st.info("Registration values, plate crops, and OCR are disabled in public demo mode.")
+        return
     claim = _selected_claim()
     if claim is None:
         return
@@ -227,6 +244,9 @@ def registration_verification() -> None:
 
 def explainability() -> None:
     _header("Explainable AI", "Calibrated probability contributions use the validated Step 9 PermutationExplainer method.")
+    if services.public_demo_mode():
+        st.info("Claim specific explanations are disabled in public demo mode. The SHAP service status is shown under Settings.")
+        return
     claim = _selected_claim()
     if claim is None:
         return
@@ -280,6 +300,9 @@ def explainability() -> None:
 
 def assistant() -> None:
     _header("AI insurance assistant", "Existing deterministic chatbot services; English/Telugu routing, source-grounded insurance answers only when evaluated sources exist.")
+    if services.public_demo_mode():
+        st.info("Interactive assistant inputs are disabled in public demo mode.")
+        return
     if not services.read_metadata().get("feature_schema"):
         st.info("Assistant is unavailable because frozen model metadata and its input schema are missing.")
         return
@@ -309,6 +332,9 @@ def assistant() -> None:
 
 def claim_history() -> None:
     _header("Claim history", "Local SQLite records only. This prototype has no authentication or production-grade access control.")
+    if services.public_demo_mode():
+        st.info("Claim storage and history are disabled in public demo mode.")
+        return
     left, right = st.columns([2, 1])
     query = left.text_input("Search by claim ID or registration")
     state = right.selectbox("Filter status", ["all", "draft", "pending", "assessed"])
@@ -411,6 +437,9 @@ def settings_status() -> None:
     status = services.service_status()
     frame = pd.DataFrame([{"Service": name, "Available": "Yes" if item["available"] else "No", "Detail": item["detail"]} for name, item in status.items()])
     st.dataframe(frame, hide_index=True, width="stretch")
+    if services.public_demo_mode():
+        st.info("Public demo mode is enabled; database access and retention controls are disabled.")
+        return
     st.subheader("Local data retention")
     days = st.number_input("Claim retention days", min_value=1, max_value=3650, value=services.claim_store().retention_days)
     if st.button("Apply retention setting for this app session"):

@@ -106,7 +106,54 @@ def test_missing_model_metadata_is_graceful(tmp_path: Path, monkeypatch: pytest.
     assert status["schema"]["available"] is False
     with pytest.raises(FileNotFoundError, match="unavailable"):
         app_services.prediction_service()
+    (tmp_path / "missing.json").write_text("{bad json", encoding="utf-8")
+    assert app_services.read_metadata() == {}
     app_services.prediction_service.cache_clear()
+
+
+def test_corrupted_model_artifact_fails_integrity_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from src.dashboard import app_services
+
+    model = tmp_path / "corrupt.joblib"
+    model.write_bytes(b"not a joblib artifact")
+    monkeypatch.setattr(app_services, "MODEL", model)
+    assert app_services.frozen_artifacts_verified() is False
+    assert app_services.service_status()["tabular model"]["available"] is False
+
+
+def test_public_demo_mode_disables_claim_workflows(monkeypatch: pytest.MonkeyPatch) -> None:
+    from src.dashboard import app_services
+
+    monkeypatch.setenv("INSUREAI_PUBLIC_DEMO_MODE", "true")
+    assert app_services.public_demo_mode() is True
+    monkeypatch.setenv("INSUREAI_PUBLIC_DEMO_MODE", "false")
+    assert app_services.public_demo_mode() is False
+
+
+def test_all_dashboard_pages_render_in_public_demo_mode(monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("streamlit.testing.v1")
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("INSUREAI_PUBLIC_DEMO_MODE", "true")
+    script = '''
+import streamlit as st
+from pathlib import Path
+from src.dashboard import app_services
+from src.dashboard.pages import PAGES
+app_services.ROOT = (Path.cwd() / ".pytest-tmp/clean-cloud-checkout").resolve()
+app_services.MODEL = app_services.ROOT / "artifacts/selected_model/provisional_calibrated_model.joblib"
+app_services.METADATA = app_services.ROOT / "artifacts/selected_model/provisional_calibrated_model.json"
+app_services.MANIFEST = app_services.ROOT / "artifacts/explainability/explanation_manifest.json"
+app_services.CLAIM_DB = app_services.ROOT / "artifacts/claims/claims.sqlite3"
+index = st.selectbox("Page under test", range(len(PAGES)), format_func=lambda i: PAGES[i][0])
+PAGES[index][2]()
+'''
+    app = AppTest.from_string(script, default_timeout=30).run()
+    assert not app.exception
+    assert len(app.selectbox) == 1
+    for index in range(1, 10):
+        app.selectbox[0].set_value(index).run()
+        assert not app.exception, f"Page failed to render: {index}"
 
 
 def test_report_masks_registration_and_private_image_paths(tmp_path: Path) -> None:

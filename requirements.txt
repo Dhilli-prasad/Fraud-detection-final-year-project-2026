@@ -1,16 +1,12 @@
-# Application, exploration, preprocessing, and baseline model dependencies.
+# Streamlit dashboard runtime dependencies (Python 3.12 on Linux).
 streamlit>=1.57,<2.0
 pandas>=2.2,<4.0
 numpy>=1.26,<3.0
 matplotlib>=3.8,<4.0
-seaborn>=0.13,<1.0
 Pillow>=10.0,<14.0
 opencv-python-headless>=4.9,<5.0
 PyYAML>=6.0,<7.0
 scikit-learn>=1.10,<2.0
-imbalanced-learn>=0.13,<1.0
 joblib>=1.4,<2.0
 xgboost>=2.1,<4.0
-lightgbm>=4.5,<5.0
 shap>=0.54.1,<0.55
-pytest>=8.0,<10.0

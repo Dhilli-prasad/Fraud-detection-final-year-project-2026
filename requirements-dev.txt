@@ -1,0 +1,5 @@
+-r requirements.txt
+seaborn>=0.13,<1.0
+imbalanced-learn>=0.13,<1.0
+lightgbm>=4.5,<5.0
+pytest>=8.0,<10.0

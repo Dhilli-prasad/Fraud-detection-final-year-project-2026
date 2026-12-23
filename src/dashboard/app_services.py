@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -40,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "artifacts/selected_model/provisional_calibrated_model.joblib"
 METADATA = ROOT / "artifacts/selected_model/provisional_calibrated_model.json"
 MANIFEST = ROOT / "artifacts/explainability/explanation_manifest.json"
+FREEZE = ROOT / "FINAL_EVALUATION_FREEZE.json"
 CLAIM_DB = ROOT / "artifacts/claims/claims.sqlite3"
 EVIDENCE_ROOT = ROOT / "private_claim_images"
 
@@ -61,9 +63,43 @@ def read_metadata() -> dict[str, Any]:
     """Return frozen metadata when deployed; missing files mean unavailable."""
     try:
         value = json.loads(METADATA.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
         return {}
     return value if isinstance(value, dict) else {}
+
+
+def public_demo_mode() -> bool:
+    """Fail closed when deployment explicitly enables the public demo profile."""
+    value = os.getenv("INSUREAI_PUBLIC_DEMO_MODE")
+    if value is None:
+        try:
+            import streamlit as st
+
+            value = st.secrets.get("INSUREAI_PUBLIC_DEMO_MODE", "false")
+        except Exception:
+            value = "false"
+    return str(value).casefold() in {"1", "true", "yes"}
+
+
+def frozen_artifacts_verified() -> bool:
+    """Check selected model and metadata hashes without deserializing weights."""
+    try:
+        freeze = json.loads(FREEZE.read_text(encoding="utf-8"))
+        expected = freeze["sha256"]
+        if freeze.get("freeze_status") != "frozen_before_holdout_access":
+            return False
+        for path, key in ((MODEL, "model"), (METADATA, "metadata")):
+            if not path.is_file() or not expected.get(key):
+                return False
+            digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+            if digest.hexdigest().casefold() != str(expected[key]).casefold():
+                return False
+    except (OSError, UnicodeError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return False
+    return True
 
 
 @lru_cache(maxsize=1)
@@ -77,8 +113,8 @@ def claim_store() -> ClaimStore:
 
 @lru_cache(maxsize=1)
 def prediction_service() -> ClaimPredictionService:
-    if not MODEL.is_file():
-        raise FileNotFoundError("Frozen tabular model artifact is unavailable")
+    if not frozen_artifacts_verified():
+        raise FileNotFoundError("Frozen tabular model or metadata is unavailable or failed its integrity check")
     metadata = read_metadata()
     if not metadata.get("feature_schema"):
         raise FileNotFoundError("Frozen model metadata or feature schema is unavailable")
@@ -197,7 +233,7 @@ def service_status() -> dict[str, dict[str, Any]]:
     embedding_weights = ROOT / "artifacts/rag/model_cache/models--intfloat--multilingual-e5-small/snapshots"
     source_files = [path for path in (ROOT / "knowledge_base/raw").glob("*") if path.is_file() and not path.name.startswith(".")] if (ROOT / "knowledge_base/raw").exists() else []
     return {
-        "tabular model": {"available": MODEL.is_file() and bool(metadata.get("feature_schema")), "detail": "Frozen XGBoost + sigmoid calibration; research-only." if MODEL.is_file() and metadata.get("feature_schema") else "Frozen model, JSON metadata, or feature schema is missing."},
+        "tabular model": {"available": frozen_artifacts_verified() and bool(metadata.get("feature_schema")), "detail": "Frozen XGBoost + sigmoid calibration; freeze-record hashes match; research-only." if frozen_artifacts_verified() and metadata.get("feature_schema") else "Frozen model or metadata is missing, malformed, or failed its freeze-record integrity check."},
         "SHAP explainer": {"available": bool(MANIFEST.is_file() and (ROOT / "datasets/processed/insurance_claims/splits/development/train.csv").is_file()), "detail": "Requires the Step 9 manifest and authorized development training background; not a serialized object. SHAP is unavailable when either input is omitted."},
         "damage detector": {"available": False, "detail": "Step 10 damage-specific checkpoint and metadata are unavailable."},
         "plate detector": {"available": False, "detail": "No authorized plate-specific checkpoint is configured."},
