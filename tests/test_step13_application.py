@@ -121,6 +121,22 @@ def test_corrupted_model_artifact_fails_integrity_check(tmp_path: Path, monkeypa
     assert app_services.service_status()["tabular model"]["available"] is False
 
 
+def test_frozen_model_predicts_on_fixed_synthetic_examples() -> None:
+    from src.dashboard import app_services
+
+    service = app_services.prediction_service()
+    for scenario in ("Synthetic example A", "Synthetic example B"):
+        values = app_services.synthetic_demo_inputs(scenario)
+        assert set(values) == set(service.features)
+        assert all(isinstance(values[name], int) for name in service.metadata["feature_schema"]["numeric_features"])
+        result = service.predict(values)
+        assert result["status"] == "ok"
+        assert isinstance(result["calibrated_probability"], float)
+        assert 0 <= result["calibrated_probability"] <= 1
+    with pytest.raises(ValueError):
+        app_services.synthetic_demo_inputs("real claimant")
+
+
 def test_public_demo_mode_disables_claim_workflows(monkeypatch: pytest.MonkeyPatch) -> None:
     from src.dashboard import app_services
 
@@ -133,18 +149,18 @@ def test_public_demo_mode_disables_claim_workflows(monkeypatch: pytest.MonkeyPat
 def test_all_dashboard_pages_render_in_public_demo_mode(monkeypatch: pytest.MonkeyPatch) -> None:
     pytest.importorskip("streamlit.testing.v1")
     from streamlit.testing.v1 import AppTest
+    from src.dashboard import app_services
 
     monkeypatch.setenv("INSUREAI_PUBLIC_DEMO_MODE", "true")
+    clean_root = (Path.cwd() / ".pytest-tmp/clean-cloud-checkout").resolve()
+    monkeypatch.setattr(app_services, "ROOT", clean_root)
+    monkeypatch.setattr(app_services, "MODEL", clean_root / "artifacts/selected_model/provisional_calibrated_model.joblib")
+    monkeypatch.setattr(app_services, "METADATA", clean_root / "artifacts/selected_model/provisional_calibrated_model.json")
+    monkeypatch.setattr(app_services, "MANIFEST", clean_root / "artifacts/explainability/explanation_manifest.json")
+    monkeypatch.setattr(app_services, "CLAIM_DB", clean_root / "artifacts/claims/claims.sqlite3")
     script = '''
 import streamlit as st
-from pathlib import Path
-from src.dashboard import app_services
 from src.dashboard.pages import PAGES
-app_services.ROOT = (Path.cwd() / ".pytest-tmp/clean-cloud-checkout").resolve()
-app_services.MODEL = app_services.ROOT / "artifacts/selected_model/provisional_calibrated_model.joblib"
-app_services.METADATA = app_services.ROOT / "artifacts/selected_model/provisional_calibrated_model.json"
-app_services.MANIFEST = app_services.ROOT / "artifacts/explainability/explanation_manifest.json"
-app_services.CLAIM_DB = app_services.ROOT / "artifacts/claims/claims.sqlite3"
 index = st.selectbox("Page under test", range(len(PAGES)), format_func=lambda i: PAGES[i][0])
 PAGES[index][2]()
 '''
@@ -154,6 +170,27 @@ PAGES[index][2]()
     for index in range(1, 10):
         app.selectbox[0].set_value(index).run()
         assert not app.exception, f"Page failed to render: {index}"
+
+
+def test_public_synthetic_prediction_does_not_touch_claim_store(monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("streamlit.testing.v1")
+    from streamlit.testing.v1 import AppTest
+    from src.dashboard import app_services
+
+    monkeypatch.setenv("INSUREAI_PUBLIC_DEMO_MODE", "true")
+    def reject_storage_access():
+        raise AssertionError("public synthetic mode must not access claim storage")
+    monkeypatch.setattr(app_services, "claim_store", reject_storage_access)
+    script = '''
+from src.dashboard.pages import risk_assessment
+risk_assessment()
+'''
+    app = AppTest.from_string(script, default_timeout=30).run()
+    assert not app.exception
+    assert len(app.button) == 1
+    app.button[0].click().run()
+    assert not app.exception
+    assert any("Frozen model output for this synthetic input" in metric.label for metric in app.metric)
 
 
 def test_report_masks_registration_and_private_image_paths(tmp_path: Path) -> None:

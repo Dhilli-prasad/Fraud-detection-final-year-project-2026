@@ -197,6 +197,11 @@ the project root with `python scripts/verify_cloud_artifacts.py`. The check
 compares file hashes with `FINAL_EVALUATION_FREEZE.json`; it does not load the
 pickle or access any dataset. Keep the tracked freeze record in the deployment
 checkout; the app uses it to reject missing or modified artifacts before load.
+The recommended channel, if redistribution is authorized, is a separate
+private GitHub deployment repository connected to Community Cloud through its
+managed read-only deploy-key access. No credentials belong in the app. The
+current repository does not establish written rights to redistribute the
+model, so no private artifact bundle has been staged.
 
 The validated local SHAP service additionally requires
 `artifacts/explainability/explanation_manifest.json` and the authorized
@@ -212,7 +217,6 @@ To configure Gemini in Streamlit Cloud, use **App settings → Secrets** and
 add only values approved for live use:
 
 ```toml
-GEMINI_API_KEY = "your-key"
 GEMINI_API_ENABLED = "false"
 GEMINI_PAID_CALLS_APPROVED = "false"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
@@ -233,9 +237,14 @@ unavailable status and do not produce substitute predictions.
 For a public Community Cloud app, set
 `INSUREAI_PUBLIC_DEMO_MODE = "true"` in Streamlit Secrets. This disables all
 claim record, registration, image, interactive explanation, and assistant
-workflows and leaves only documentation and service status. A deployment
-without this flag has the local research workflow enabled; do not share it
-publicly. The setting is a deployment safety gate, not authentication.
+workflows. The risk page offers two fixed synthetic input combinations and
+runs the existing frozen model without database access. It has no free-text
+claim fields, uploads, or persistence. Numeric placeholders are 0/1 because
+the approved metadata declares no ranges; the inputs are not representative
+claims. If authorized model artifacts are absent, the demo returns no output.
+A deployment without this flag has the local research workflow enabled; do
+not share it publicly. The setting is a deployment safety gate, not
+authentication.
 
 Run the complete suite with the known workspace-safe temporary directory:
 

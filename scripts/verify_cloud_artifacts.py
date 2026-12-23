@@ -9,7 +9,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FREEZE = ROOT / "FINAL_EVALUATION_FREEZE.json"
 MODEL_RELATIVE = Path("artifacts/selected_model/provisional_calibrated_model.joblib")
 METADATA_RELATIVE = Path("artifacts/selected_model/provisional_calibrated_model.json")
 
@@ -23,7 +22,7 @@ def sha256(path: Path) -> str:
 
 
 def verify(root: Path) -> list[str]:
-    freeze = json.loads(FREEZE.read_text(encoding="utf-8"))
+    freeze = json.loads((root / "FINAL_EVALUATION_FREEZE.json").read_text(encoding="utf-8"))
     expected = freeze.get("sha256", {})
     if freeze.get("freeze_status") != "frozen_before_holdout_access":
         raise ValueError("Freeze record is not in its approved state")

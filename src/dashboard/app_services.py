@@ -138,6 +138,30 @@ def category_values() -> dict[str, list[str]]:
         return {}
 
 
+def synthetic_demo_inputs(scenario: str) -> dict[str, Any]:
+    """Build a clearly synthetic input from the frozen schema and encoder."""
+    if scenario not in {"Synthetic example A", "Synthetic example B"}:
+        raise ValueError("Choose one of the predefined synthetic examples")
+    prediction = prediction_service()
+    schema = prediction.metadata["feature_schema"]
+    numeric = set(schema["numeric_features"])
+    categorical = set(schema["categorical_features"])
+    categories = category_values()
+    use_last = scenario.endswith("B")
+    values: dict[str, Any] = {}
+    for feature in schema["input_features"]:
+        if feature in numeric:
+            # No model-declared numeric bounds exist. These are placeholders,
+            # not typical, valid, or representative insurance claim values.
+            values[feature] = 1 if use_last else 0
+        elif feature in categorical and categories.get(feature):
+            choices = categories[feature]
+            values[feature] = choices[-1] if use_last else choices[0]
+        else:
+            raise RuntimeError(f"The frozen encoder has no synthetic demo value for {feature}")
+    return values
+
+
 @lru_cache(maxsize=1)
 def explanation_service() -> ClaimExplanationService:
     prediction = prediction_service()

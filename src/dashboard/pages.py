@@ -129,7 +129,23 @@ def new_claim() -> None:
 def risk_assessment() -> None:
     _header("Claim risk assessment", "Frozen calibrated XGBoost model. Human review only; no risk tiers.")
     if services.public_demo_mode():
-        st.info("Claim assessment is disabled in public demo mode. No user supplied claim inputs are processed.")
+        st.info("Public synthetic demonstration. Only two fixed toy inputs are available; this page accepts no claimant information and stores no records.")
+        if not services.frozen_artifacts_verified() or not services.read_metadata().get("feature_schema"):
+            st.warning("Frozen prediction artifacts are unavailable or failed integrity verification. No output was produced.")
+            return
+        scenario = st.selectbox("Synthetic input", ["Synthetic example A", "Synthetic example B"])
+        st.caption("Inputs use only schema fields and fitted category values. Numeric placeholders are 0 or 1 because no approved numeric ranges exist. These combinations are not representative claims.")
+        if st.button("Run frozen model on synthetic input", type="primary"):
+            try:
+                values = services.synthetic_demo_inputs(scenario)
+                result = services.prediction_service().predict(values)
+                if result.get("status") == "ok" and isinstance(result.get("calibrated_probability"), (float, int)):
+                    st.metric("Frozen model output for this synthetic input", f"{100 * result['calibrated_probability']:.2f}%")
+                    st.caption(f"Research-only recommendation: {result['review_recommendation']}. This synthetic output is not a benchmark and says nothing about real claims.")
+                else:
+                    st.warning("The frozen service returned no probability for this synthetic input.")
+            except Exception as error:
+                st.error(f"Frozen prediction unavailable: {type(error).__name__}. No substitute output was produced.")
         return
     claim = _selected_claim()
     if claim is None:
